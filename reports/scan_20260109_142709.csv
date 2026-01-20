@@ -1,0 +1,4 @@
+Device IP,MAC Address,Hostname,OS,Open Ports,Risk Level,Risk Score,Intensity,Auth Mode,CVE Count,Scan Time
+10.28.169.1,06:56:C5:BC:E0:44,,,"http(80), pop3(110), smux(199), microsoft-ds(445), submission(587)",Critical,9.267741935483873,Insane,Safe Scan,31,2026-01-09 08:55:47
+10.28.169.161,A2:76:04:CA:12:07,,Android 12 (Linux 5.4),domain(53),High,7.696666666666667,Insane,Safe Scan,30,2026-01-09 08:55:47
+10.28.169.56,,,Linux 5.8,http(5000),Critical,8.209999999999999,Insane,Safe Scan,10,2026-01-09 08:55:47

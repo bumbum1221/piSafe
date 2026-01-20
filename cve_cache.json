@@ -1,0 +1,2108 @@
+{
+  "dnsmasq": {
+    "timestamp": "2026-01-20T18:59:54.814000",
+    "cves": [
+      {
+        "cve_id": "CVE-2005-0876",
+        "description": "Off-by-one buffer overflow in Dnsmasq before 2.21 may allow attackers to execute arbitrary code via the DHCP lease file.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2005-0877",
+        "description": "Dnsmasq before 2.21 allows remote attackers to poison the DNS cache via answers to queries that were not made by Dnsmasq.",
+        "severity": "HIGH",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2006-2017",
+        "description": "Dnsmasq 2.29 allows remote attackers to cause a denial of service (application crash) via a DHCP client broadcast reply request.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2008-3214",
+        "description": "dnsmasq 2.25 allows remote attackers to cause a denial of service (daemon crash) by (1) renewing a nonexistent lease or (2) sending a DHCPREQUEST for an IP address that is not in the same network, rel",
+        "severity": "Medium",
+        "score": 7.8
+      },
+      {
+        "cve_id": "CVE-2008-3350",
+        "description": "dnsmasq 2.43 allows remote attackers to cause a denial of service (daemon crash) by (1) sending a DHCPINFORM while lacking a DHCP lease, or (2) attempting to renew a nonexistent DHCP lease for an inva",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2009-2957",
+        "description": "Heap-based buffer overflow in the tftp_request function in tftp.c in dnsmasq before 2.50, when --enable-tftp is used, might allow remote attackers to execute arbitrary code via a long filename in a TF",
+        "severity": "Medium",
+        "score": 6.8
+      },
+      {
+        "cve_id": "CVE-2009-2958",
+        "description": "The tftp_request function in tftp.c in dnsmasq before 2.50, when --enable-tftp is used, allows remote attackers to cause a denial of service (NULL pointer dereference and daemon crash) via a TFTP read",
+        "severity": "Medium",
+        "score": 4.3
+      },
+      {
+        "cve_id": "CVE-2012-3411",
+        "description": "Dnsmasq before 2.63test1, when used with certain libvirt configurations, replies to requests from prohibited interfaces, which allows remote attackers to cause a denial of service (traffic amplificati",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2013-0198",
+        "description": "Dnsmasq before 2.66test2, when used with certain libvirt configurations, replies to queries from prohibited interfaces, which allows remote attackers to cause a denial of service (traffic amplificatio",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2015-3294",
+        "description": "The tcp_request function in Dnsmasq before 2.73rc4 does not properly handle the return value of the setup_reply function, which allows remote attackers to read process memory and cause a denial of ser",
+        "severity": "Medium",
+        "score": 6.4
+      }
+    ]
+  },
+  "boa httpd": {
+    "timestamp": "2026-01-20T19:00:01.673196",
+    "cves": [
+      {
+        "cve_id": "CVE-2017-7295",
+        "description": "An issue was discovered in Contiki Operating System 3.0. A use-after-free vulnerability exists in httpd-simple.c in cc26xx-web-demo httpd, where upon a connection close event, the http_state structure",
+        "severity": "Medium",
+        "score": 7.8
+      },
+      {
+        "cve_id": "CVE-2024-50667",
+        "description": "The boa httpd of Trendnet TEW-820AP 1.01.B01 has a stack overflow vulnerability in /boafrm/formIPv6Addr, /boafrm/formIpv6Setup, /boafrm/formDnsv6. The reason is that the check of ipv6 address is not s",
+        "severity": "CRITICAL",
+        "score": 9.8
+      }
+    ]
+  },
+  "samba smbd": {
+    "timestamp": "2026-01-20T19:00:04.194625",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-0811",
+        "description": "Buffer overflow in Samba smbd program via a malformed message command.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2004-0829",
+        "description": "smbd in Samba before 2.2.11 allows remote attackers to cause a denial of service (daemon crash) by sending a FindNextPrintChangeNotify request without a previous FindFirstPrintChangeNotify, as demonst",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2007-0452",
+        "description": "smbd in Samba 3.0.6 through 3.0.23d allows remote authenticated users to cause a denial of service (memory and CPU exhaustion) by renaming a file in a way that prevents a request from being removed fr",
+        "severity": "Medium",
+        "score": 6.8
+      },
+      {
+        "cve_id": "CVE-2007-2444",
+        "description": "Logic error in the SID/Name translation functionality in smbd in Samba 3.0.23d through 3.0.25pre2 allows local users to gain temporary privileges and execute SMB/CIFS protocol operations via unspecifi",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-2007-2446",
+        "description": "Multiple heap-based buffer overflows in the NDR parsing in smbd in Samba 3.0.0 through 3.0.25rc3 allow remote attackers to execute arbitrary code via crafted MS-RPC requests involving (1) DFSEnum (net",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-2007-2447",
+        "description": "The MS-RPC functionality in smbd in Samba 3.0.0 through 3.0.25rc3 allows remote attackers to execute arbitrary commands via shell metacharacters involving the (1) SamrChangePassword function, when the",
+        "severity": "Medium",
+        "score": 6.0
+      },
+      {
+        "cve_id": "CVE-2007-4044",
+        "description": "Rejected reason: The MS-RPC functionality in smbd in Samba 3 on SUSE Linux before 20070720 does not include \"one character in the shell escape handling.\"  NOTE: this issue was originally characterized",
+        "severity": "Unknown",
+        "score": 0.0
+      },
+      {
+        "cve_id": "CVE-2008-4314",
+        "description": "smbd in Samba 3.0.29 through 3.2.4 might allow remote attackers to read arbitrary memory and cause a denial of service via crafted (1) trans, (2) trans2, and (3) nttrans requests, related to a \"cut&pa",
+        "severity": "Medium",
+        "score": 8.5
+      },
+      {
+        "cve_id": "CVE-2009-1888",
+        "description": "The acl_group_override function in smbd/posix_acls.c in smbd in Samba 3.0.x before 3.0.35, 3.1.x and 3.2.x before 3.2.13, and 3.3.x before 3.3.6, when dos filemode is enabled, allows remote attackers ",
+        "severity": "Medium",
+        "score": 5.8
+      },
+      {
+        "cve_id": "CVE-2009-2906",
+        "description": "smbd in Samba 3.0 before 3.0.37, 3.2 before 3.2.15, 3.3 before 3.3.8, and 3.4 before 3.4.2 allows remote authenticated users to cause a denial of service (infinite loop) via an unanticipated oplock br",
+        "severity": "Medium",
+        "score": 4.0
+      }
+    ]
+  },
+  "werkzeug httpd": {
+    "timestamp": "2026-01-20T19:00:06.279920",
+    "cves": []
+  },
+  "boa/0.94.13": {
+    "timestamp": "2026-01-08T23:51:32.155503",
+    "cves": []
+  },
+  "finger": {
+    "timestamp": "2026-01-08T23:51:36.485765",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-1218",
+        "description": "Vulnerability in finger in Commodore Amiga UNIX 2.1p2a and earlier allows local users to read arbitrary files.",
+        "severity": "Low",
+        "score": 2.1
+      },
+      {
+        "cve_id": "CVE-1999-0105",
+        "description": "finger allows recursive searches by using a long string of @ symbols.",
+        "severity": "Low",
+        "score": 2.1
+      },
+      {
+        "cve_id": "CVE-1999-0106",
+        "description": "Finger redirection allows finger bombs.",
+        "severity": "Low",
+        "score": 2.1
+      },
+      {
+        "cve_id": "CVE-1999-0612",
+        "description": "A version of finger is running that exposes valid user information to any entity on the network.",
+        "severity": "Low",
+        "score": 0.0
+      },
+      {
+        "cve_id": "CVE-1999-0150",
+        "description": "The Perl fingerd program allows arbitrary command execution from remote users.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-0152",
+        "description": "The DG/UX finger daemon allows remote command execution through shell metacharacters.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-0797",
+        "description": "NIS finger allows an attacker to conduct a denial of service via a large number of finger requests, resulting in a large number of NIS queries.",
+        "severity": "Low",
+        "score": 2.6
+      },
+      {
+        "cve_id": "CVE-1999-0197",
+        "description": "finger 0@host on some systems may print information on some user accounts.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-0198",
+        "description": "finger .@host on some systems may print information on some user accounts.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-0380",
+        "description": "SLMail 3.1 and 3.2 allows local users to access any file in the NTFS file system when the Remote Administration Service (RAS) is enabled by setting a user's Finger File to point to the target file, th",
+        "severity": "Medium",
+        "score": 4.6
+      }
+    ]
+  },
+  "retrospect": {
+    "timestamp": "2026-01-08T23:51:38.894127",
+    "cves": [
+      {
+        "cve_id": "CVE-2003-0490",
+        "description": "The installation of Dantz Retrospect Client 5.0.540 on MacOS X 10.2.6, and possibly other versions, creates critical directories and files with world-writable permissions, which allows local users to ",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-2006-0995",
+        "description": "EMC Dantz Retrospect 7 backup client 7.0.107, and other versions before 7.0.109, and 6.5 before 6.5.138 allows remote attackers to cause a denial of service (client termination and loss of backup serv",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2006-2154",
+        "description": "EMC Retrospect for Windows 6.5 before 6.5.382, 7.0 before 7.0.344, and 7.5 before 7.5.1.105 does not drop privileges before opening files, which allows local users to execute arbitrary code via the Fi",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-2006-2155",
+        "description": "EMC Retrospect for Windows 6.5 before 6.5.382, 7.0 before 7.0.344, and 7.5 before 7.5.1.105 allows local users to execute arbitrary code by replacing the Retrospect.exe file, possibly due to improper ",
+        "severity": "Medium",
+        "score": 4.6
+      },
+      {
+        "cve_id": "CVE-2006-2391",
+        "description": "Buffer overflow in EMC Retrospect Client 5.1 through 7.5 allows remote attackers to cause a denial of service (crash) and possibly execute arbitrary code via a crafted packet to port 497.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2008-3287",
+        "description": "retroclient.exe in EMC Dantz Retrospect Backup Client 7.5.116 allows remote attackers to cause a denial of service (daemon crash) via malformed packets to TCP port 497, which trigger a NULL pointer de",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2008-3288",
+        "description": "The Server Authentication Module in EMC Dantz Retrospect Backup Server 7.5.508 uses a \"weak hash algorithm,\" which makes it easier for context-dependent attackers to recover passwords.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2008-3289",
+        "description": "EMC Dantz Retrospect Backup Client 7.5.116 sends the password hash in cleartext at an unspecified point, which allows remote attackers to obtain sensitive information via a crafted packet.",
+        "severity": "HIGH",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2008-3290",
+        "description": "retroclient.exe in EMC Dantz Retrospect Backup Client 7.5.116 allows remote attackers to cause a denial of service (daemon crash) via a series of long packets containing 0x00 characters to TCP port 49",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2015-2864",
+        "description": "Retrospect and Retrospect Client before 10.0.2.119 on Windows, before 12.0.2.116 on OS X, and before 10.0.2.104 on Linux improperly generate password hashes, which makes it easier for remote attackers",
+        "severity": "Medium",
+        "score": 5.0
+      }
+    ]
+  },
+  "iss-realsecure": {
+    "timestamp": "2026-01-08T23:51:40.928225",
+    "cves": []
+  },
+  "avocent-proxy": {
+    "timestamp": "2026-01-08T23:51:42.926413",
+    "cves": []
+  },
+  "ratio-adp": {
+    "timestamp": "2026-01-08T23:51:47.246133",
+    "cves": []
+  },
+  "h323gatestat": {
+    "timestamp": "2026-01-08T23:51:49.687027",
+    "cves": []
+  },
+  "news": {
+    "timestamp": "2026-01-08T23:51:52.546047",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-0644",
+        "description": "Rejected reason: DO NOT USE THIS CANDIDATE NUMBER.  ConsultIDs: None.  Reason: this candidate is solely about a configuration that does not directly introduce security vulnerabilities, so it is more a",
+        "severity": "Unknown",
+        "score": 0.0
+      },
+      {
+        "cve_id": "CVE-2000-0415",
+        "description": "Buffer overflow in Outlook Express 4.x allows attackers to cause a denial of service via a mail or news message that has a .jpg or .bmp attachment with a long file name.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-0400",
+        "description": "The Microsoft Active Movie ActiveX Control in Internet Explorer 5 does not restrict which file types can be downloaded, which allows an attacker to download any type of file to a user's system by enco",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2000-0720",
+        "description": "news.cgi in GWScripts News Publisher does not properly authenticate requests to add an author to the author index, which allows remote attackers to add new authors by directly posting an HTTP request ",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-0944",
+        "description": "CGI Script Center News Update 1.1 does not properly validate the original news administration password during a password change operation, which allows remote attackers to modify the password without ",
+        "severity": "CRITICAL",
+        "score": 9.8
+      },
+      {
+        "cve_id": "CVE-2001-0231",
+        "description": "Directory traversal vulnerability in newsdesk.cgi in News Desk 1.2 allows remote attackers to read arbitrary files via a .. in the \"t\" parameter.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2001-0232",
+        "description": "newsdesk.cgi in News Desk 1.2 allows remote attackers to read arbitrary files via shell metacharacters.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2001-0234",
+        "description": "NewsDaemon before 0.21b allows remote attackers to execute arbitrary SQL queries and gain privileges via a malformed user_username parameter.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2001-0441",
+        "description": "Buffer overflow in (1) wrapping and (2) unwrapping functions of slrn news reader before 0.9.7.0 allows remote attackers to execute arbitrary commands via a long message header.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2001-1035",
+        "description": "Binary decoding feature of slrn 0.9 and earlier allows remote attackers to execute commands via shell scripts that are inserted into a news post.",
+        "severity": "Medium",
+        "score": 7.5
+      }
+    ]
+  },
+  "h2250-annex-g": {
+    "timestamp": "2026-01-08T23:51:54.705679",
+    "cves": []
+  },
+  "ms-olap2": {
+    "timestamp": "2026-01-08T23:51:57.454078",
+    "cves": []
+  },
+  "orbix-loc-ssl": {
+    "timestamp": "2026-01-08T23:52:00.461728",
+    "cves": []
+  },
+  "satvid-datalnk": {
+    "timestamp": "2026-01-08T23:52:04.779918",
+    "cves": []
+  },
+  "westec-connect": {
+    "timestamp": "2026-01-08T23:52:08.360459",
+    "cves": []
+  },
+  "x11:1": {
+    "timestamp": "2026-01-08T23:52:10.742846",
+    "cves": []
+  },
+  "clariion-evr01": {
+    "timestamp": "2026-01-08T23:52:17.916369",
+    "cves": []
+  },
+  "http": {
+    "timestamp": "2026-01-08T23:52:20.268163",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-0236",
+        "description": "ScriptAlias directory in NCSA and Apache httpd allowed attackers to read CGI programs.",
+        "severity": "HIGH",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-1068",
+        "description": "Oracle Webserver 2.1, when serving PL/SQL stored procedures, allows remote attackers to cause a denial of service via a long HTTP GET request.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0071",
+        "description": "Apache httpd cookie buffer overflow for versions 1.1.1 and earlier.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-0267",
+        "description": "Buffer overflow in NCSA HTTP daemon v1.3 allows remote command execution.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-1207",
+        "description": "Buffer overflow in web-admin tool in NetXRay 2.6 allows remote attackers to cause a denial of service, and possibly execute arbitrary commands, via a long HTTP request.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-1178",
+        "description": "Sambar Server 4.1 beta allows remote attackers to obtain sensitive information about the server via an HTTP request for the dumpenv.pl script.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-1283",
+        "description": "Opera 3.2.1 allows remote attackers to cause a denial of service (application crash) via a URL that contains an extra / in the http:// tag.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-1416",
+        "description": "AnswerBook2 (AB2) web server dwhttpd 3.1a4 allows remote attackers to cause a denial of service (resource exhaustion) via an HTTP POST request with a large content-length.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-1417",
+        "description": "Format string vulnerability in AnswerBook2 (AB2) web server dwhttpd 3.1a4 allows remote attackers to cause a denial of service and possibly execute arbitrary commands via encoded % characters in an HT",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-1072",
+        "description": "Excite for Web Servers (EWS) 1.1 allows local users to gain privileges by obtaining the encrypted password from the world-readable Architext.conf authentication file and replaying the encrypted passwo",
+        "severity": "Medium",
+        "score": 7.2
+      }
+    ]
+  },
+  "tor-socks": {
+    "timestamp": "2026-01-08T23:52:24.289001",
+    "cves": []
+  },
+  "jetdirect": {
+    "timestamp": "2026-01-08T23:52:26.139572",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-1061",
+        "description": "HP Laserjet printers with JetDirect cards, when configured with TCP/IP, can be configured without a password, which allows remote attackers to connect to the printer and change its IP address or disab",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-1062",
+        "description": "HP Laserjet printers with JetDirect cards, when configured with TCP/IP, allow remote attackers to bypass print filters by directly sending PostScript documents to TCP ports 9099 and 9100.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2000-0636",
+        "description": "HP JetDirect printers versions G.08.20 and H.08.20 and earlier allow remote attackers to cause a denial of service via a malformed FTP quote command.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-1062",
+        "description": "Buffer overflow in the FTP service in HP JetDirect printer card Firmware x.08.20 and earlier allows remote attackers to cause a denial of service.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-1063",
+        "description": "Buffer overflow in the Telnet service in HP JetDirect printer card Firmware x.08.20 and earlier allows remote attackers to cause a denial of service.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-1064",
+        "description": "Buffer overflow in the LPD service in HP JetDirect printer card Firmware x.08.20 and earlier allows remote attackers to cause a denial of service.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-1065",
+        "description": "Vulnerability in IP implementation of HP JetDirect printer card Firmware x.08.20 and earlier allows remote attackers to cause a denial of service (printer crash) via a malformed packet.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2001-1039",
+        "description": "The JetAdmin web interface for HP JetDirect does not set a password for the telnet interface when the admin password is changed, which allows remote attackers to gain access to the printer.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2001-1040",
+        "description": "HP LaserJet, and possibly other JetDirect devices, resets the admin password when the device is turned off, which could allow remote attackers to access the device without the password.",
+        "severity": "Medium",
+        "score": 6.4
+      },
+      {
+        "cve_id": "CVE-2002-1048",
+        "description": "HP JetDirect printers allow remote attackers to obtain the administrative password for the (1) web and (2) telnet services via an SNMP request to the variable (.iso.3.6.1.4.1.11.2.3.9.4.2.1.3.9.1.1.0.",
+        "severity": "Medium",
+        "score": 7.5
+      }
+    ]
+  },
+  "sometimes-rpc9": {
+    "timestamp": "2026-01-08T23:52:31.564977",
+    "cves": []
+  },
+  "https": {
+    "timestamp": "2026-01-09T00:13:09.978865",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-1537",
+        "description": "IIS 3.x and 4.x does not distinguish between pages requiring encryption and those that do not, which allows remote attackers to cause a denial of service (resource exhaustion) via SSL requests to the ",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-0539",
+        "description": "Servlet examples in Allaire JRun 2.3.x allow remote attackers to obtain sensitive information, e.g. listing HttpSession ID's via the SessionServlet servlet.",
+        "severity": "Medium",
+        "score": 6.4
+      },
+      {
+        "cve_id": "CVE-2000-0739",
+        "description": "Directory traversal vulnerability in strong.exe program in NAI Net Tools PKI server 1.0 before HotFix 3 allows remote attackers to read arbitrary files via a .. (dot dot) attack in an HTTPS request to",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-0740",
+        "description": "Buffer overflow in strong.exe program in NAI Net Tools PKI server 1.0 before HotFix 3 allows remote attackers to execute arbitrary commands via a long URL in the HTTPS port.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-0791",
+        "description": "Trustix installs the httpsd program for Apache-SSL with world-writeable permissions, which allows local users to replace it with a Trojan horse.",
+        "severity": "Medium",
+        "score": 4.6
+      },
+      {
+        "cve_id": "CVE-2001-0606",
+        "description": "Vulnerability in iPlanet Web Server 4.X in HP-UX 11.04 (VVOS) with VirtualVault A.04.00 allows a remote attacker to create a denial of service via the HTTPS service.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2001-0761",
+        "description": "Buffer overflow in HttpSave.dll in Trend Micro InterScan WebManager 1.2 allows remote attackers to execute arbitrary code via a long value to a certain parameter.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2001-1574",
+        "description": "Buffer overflow in (1) HttpSaveCVP.dll and (2) HttpSaveCSP.dll in Trend Micro InterScan VirusWall 3.5.1 allows remote attackers to execute arbitrary code.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-2002-0778",
+        "description": "The default configuration of the proxy for Cisco Cache Engine and Content Engine allows remote attackers to use HTTPS to make TCP connections to allowed IP addresses while hiding the actual source IP.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2002-0792",
+        "description": "The web management interface for Cisco Content Service Switch (CSS) 11000 switches allows remote attackers to cause a denial of service (soft reset) via (1) an HTTPS POST request, or (2) malformed XML",
+        "severity": "Medium",
+        "score": 5.0
+      }
+    ]
+  },
+  "linux": {
+    "timestamp": "2026-01-20T18:59:50.829441",
+    "cves": [
+      {
+        "cve_id": "CVE-2000-0508",
+        "description": "rpc.lockd in Red Hat Linux 6.1 and 6.2 allows remote attackers to cause a denial of service via a malformed request.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0242",
+        "description": "Remote attackers can access mail files via POP3 in some Linux systems that are using shadow passwords.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-0245",
+        "description": "Some configurations of NIS+ in Linux allowed attackers to log in as the user \"+\".",
+        "severity": "Medium",
+        "score": 4.6
+      },
+      {
+        "cve_id": "CVE-1999-0123",
+        "description": "Race condition in Linux mailx command allows local users to read user files.",
+        "severity": "Low",
+        "score": 3.7
+      },
+      {
+        "cve_id": "CVE-1999-0316",
+        "description": "Buffer overflow in Linux splitvt command gives root access to local users.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-1999-1186",
+        "description": "rxvt, when compiled with the PRINT_PIPE option in various Linux operating systems including Linux Slackware 3.0 and RedHat 2.1, allows local users to gain root privileges by specifying a malicious pro",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-1999-0137",
+        "description": "The dip program on many Linux systems allows local users to gain root access via a buffer overflow.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-1999-0032",
+        "description": "Buffer overflow in lpr, as used in BSD-based systems including Linux, allows local users to execute arbitrary code as root via a long -C (classification) command line option.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-1999-1299",
+        "description": "rcp on various Linux systems including Red Hat 4.0 allows a \"nobody\" user or other user with UID of 65535 to overwrite arbitrary files, since 65535 is interpreted as -1 by chown and other system calls",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-0298",
+        "description": "ypbind with -ypset and -ypsetme options activated in Linux Slackware and SunOS allows local and remote attackers to overwrite files via a .. (dot dot) attack.",
+        "severity": "Medium",
+        "score": 7.5
+      }
+    ]
+  },
+  "3.10": {
+    "timestamp": "2026-01-20T18:59:52.968437",
+    "cves": [
+      {
+        "cve_id": "CVE-2003-0098",
+        "description": "Unknown vulnerability in apcupsd before 3.8.6, and 3.10.x before 3.10.5, allows remote attackers to gain root privileges, possibly via format strings in a request to a slave server.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-2003-0099",
+        "description": "Multiple buffer overflows in apcupsd before 3.8.6, and 3.10.x before 3.10.5, may allow attackers to cause a denial of service or execute arbitrary code, related to usage of the vsprintf function.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-2004-0340",
+        "description": "Stack-based buffer overflow in WFTPD Pro Server 3.21 Release 1, Pro Server 3.20 Release 2, Server 3.21 Release 1, and Server 3.10 allows local users to execute arbitrary code via long (1) LIST, (2) NL",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-2004-2278",
+        "description": "Unknown cross-site scripting (XSS) vulnerability in the web GUI in vHost before 3.10r1 has unknown impact and attack vectors.",
+        "severity": "Medium",
+        "score": 4.3
+      },
+      {
+        "cve_id": "CVE-2004-2359",
+        "description": "Dell TrueMobile 1300 WLAN Mini-PCI Card Util TrayApplet 3.10.39.0 does not properly drop SYSTEM privileges when started from the systray applet, which allows local users to gain privileges by accessin",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-2005-0665",
+        "description": "Format string vulnerability in xv before 3.10a allows remote attackers to execute arbitrary code via format string specifiers in a filename.",
+        "severity": "Medium",
+        "score": 5.1
+      },
+      {
+        "cve_id": "CVE-2006-0073",
+        "description": "Cross-site scripting (XSS) vulnerability in DiscusWare Discus Freeware 3.10.5 and Professional 3.10.4 allows remote attackers to inject arbitrary web script or HTML via unspecified vectors in a URL, w",
+        "severity": "Medium",
+        "score": 4.3
+      },
+      {
+        "cve_id": "CVE-2006-0767",
+        "description": "CGIWrap before 3.10 allows remote attackers to obtain sensitive information via unknown attack vectors that cause errors in scripts that reveal system information.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2006-0889",
+        "description": "Cross-site scripting (XSS) vulnerability in Calcium 3.10.1 allows remote attackers to inject arbitrary web script or HTML via the EventText parameter.  NOTE: the provenance of this information is unkn",
+        "severity": "Medium",
+        "score": 4.3
+      },
+      {
+        "cve_id": "CVE-2006-0924",
+        "description": "Cross-site scripting (XSS) vulnerability in Brown Bear iCal 3.10 allows remote attackers to inject arbitrary web script or HTML via the Calendar Text field when a new event is added.  NOTE: the proven",
+        "severity": "Medium",
+        "score": 4.3
+      }
+    ]
+  },
+  "914c-g": {
+    "timestamp": "2026-01-09T00:36:41.928702",
+    "cves": []
+  },
+  "capioverlan": {
+    "timestamp": "2026-01-09T00:36:44.198216",
+    "cves": []
+  },
+  "univ-appserver": {
+    "timestamp": "2026-01-09T00:36:54.138202",
+    "cves": []
+  },
+  "opennl-voice": {
+    "timestamp": "2026-01-09T00:37:05.846388",
+    "cves": []
+  },
+  "lgtomapper": {
+    "timestamp": "2026-01-09T00:37:46.359252",
+    "cves": []
+  },
+  "filenet-rpc": {
+    "timestamp": "2026-01-09T00:37:50.196380",
+    "cves": []
+  },
+  "rmiactivation": {
+    "timestamp": "2026-01-09T00:37:55.386956",
+    "cves": []
+  },
+  "pxc-splr-ft": {
+    "timestamp": "2026-01-09T00:38:00.846131",
+    "cves": []
+  },
+  "oracleas-https": {
+    "timestamp": "2026-01-09T00:38:19.569713",
+    "cves": []
+  },
+  "microsoft": {
+    "timestamp": "2026-01-09T00:38:24.728356",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-0280",
+        "description": "Remote command execution in Microsoft Internet Explorer using .lnk and .url files.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-0012",
+        "description": "Some web servers under Microsoft Windows allow remote attackers to bypass access restrictions for files with long file names.",
+        "severity": "HIGH",
+        "score": 7.0
+      },
+      {
+        "cve_id": "CVE-1999-1556",
+        "description": "Microsoft SQL Server 6.5 uses weak encryption for the password for the SQLExecutiveCmdExec account and stores it in an accessible portion of the registry, which could allow local users to gain privile",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-1999-0288",
+        "description": "The WINS server in Microsoft Windows NT 4.0 before SP4 allows remote attackers to cause a denial of service (process termination) via invalid UDP frames to port 137 (NETBIOS Name Service), as demonstr",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-1291",
+        "description": "TCP/IP implementation in Microsoft Windows 95, Windows NT 4.0, and possibly others, allows remote attackers to reset connections by forcing a reset (RST) via a PSH ACK or other means, obtaining the ta",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0364",
+        "description": "Microsoft Access 97 stores a database password as plaintext in a foreign mdb, allowing access to data.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-1544",
+        "description": "Buffer overflow in FTP server in Microsoft IIS 3.0 and 4.0 allows local and sometimes remote attackers to cause a denial of service via a long NLST (ls) command.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0379",
+        "description": "Microsoft Taskpads allows remote web sites to execute commands on the visiting user's machine via certain methods that are marked as Safe for Scripting.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-0386",
+        "description": "Microsoft Personal Web Server and FrontPage Personal Web Server in some Windows systems allows a remote attacker to read files on the server by using a nonstandard URL.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0419",
+        "description": "When the Microsoft SMTP service attempts to send a message to a server and receives a 4xx error code, it quickly and repeatedly attempts to redeliver the message, causing a denial of service.",
+        "severity": "Medium",
+        "score": 5.0
+      }
+    ]
+  },
+  "windows": {
+    "timestamp": "2026-01-09T00:38:28.704206",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-0241",
+        "description": "Guessable magic cookies in X Windows allows remote attackers to execute commands, e.g. through xterm.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-0179",
+        "description": "Windows NT crashes or locks up when a Samba client executes a \"cd ..\" command on a file share.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0249",
+        "description": "Windows NT RSHSVC program allows remote users to execute arbitrary commands.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-1999-0274",
+        "description": "Denial of service in Windows NT DNS servers through malicious packet which contains a response to a query that wasn't made.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0345",
+        "description": "Jolt ICMP attack causes a denial of service in Windows 95 and Windows NT systems.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0496",
+        "description": "A Windows NT 4.0 user can gain administrative rights by forcing NtOpenProcessToken to succeed regardless of the user's permissions, aka GetAdmin.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-1999-0503",
+        "description": "A Windows NT local user or administrator account has a guessable password.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-1999-0504",
+        "description": "A Windows NT local user or administrator account has a default, null, blank, or missing password.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-0534",
+        "description": "A Windows NT user has inappropriate rights or privileges, e.g. Act as System, Add Workstation, Backup, Change System Time, Create Pagefile, Create Permanent Object, Create Token Name, Debug, Generate ",
+        "severity": "Medium",
+        "score": 4.6
+      },
+      {
+        "cve_id": "CVE-1999-0535",
+        "description": "A Windows NT account policy for passwords has inappropriate, security-critical settings, e.g. for password length, password age, or uniqueness.",
+        "severity": "Medium",
+        "score": 10.0
+      }
+    ]
+  },
+  "echo": {
+    "timestamp": "2026-01-09T00:53:59.923129",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-0103",
+        "description": "Echo and chargen, or other combinations of UDP services, can be used in tandem to flood the server, a.k.a. UDP bomb or UDP packet storm.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0523",
+        "description": "ICMP echo (ping) is allowed from arbitrary hosts.",
+        "severity": "Low",
+        "score": 0.0
+      },
+      {
+        "cve_id": "CVE-1999-0635",
+        "description": "The echo service is running.",
+        "severity": "Low",
+        "score": 0.0
+      },
+      {
+        "cve_id": "CVE-1999-1201",
+        "description": "Windows 95 and Windows 98 systems, when configured with multiple TCP/IP stacks bound to the same MAC address, allow remote attackers to cause a denial of service (traffic amplification) via a certain ",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-1216",
+        "description": "Buffer overflow in portmir for AIX 4.3.0 allows local users to corrupt lock files and gain root privileges via the echo_error routine.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-2000-0213",
+        "description": "The Sambar server includes batch files ECHO.BAT and HELLO.BAT in the CGI directory, which allow remote attackers to execute commands via shell metacharacters.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-0418",
+        "description": "The Cayman 3220-H DSL router allows remote attackers to cause a denial of service via oversized ICMP echo (ping) requests.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2001-0057",
+        "description": "Cisco 600 routers running CBOS 2.4.1 and earlier allow remote attackers to cause a denial of service via a large ICMP echo (ping) packet.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2001-0309",
+        "description": "inetd in Red Hat 6.2 does not properly close sockets for internal services such as chargen, daytime, echo, etc., which allows remote attackers to cause a denial of service via a series of connections ",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2001-1382",
+        "description": "The \"echo simulation\" traffic analysis countermeasure in OpenSSH before 2.9.9p2 sends an additional echo packet after the password and carriage return is entered, which could allow remote attackers to",
+        "severity": "Medium",
+        "score": 5.0
+      }
+    ]
+  },
+  "amt-esd-prot": {
+    "timestamp": "2026-01-09T00:54:06.162233",
+    "cves": []
+  },
+  "android": {
+    "timestamp": "2026-01-09T14:17:41.563792",
+    "cves": [
+      {
+        "cve_id": "CVE-2008-0985",
+        "description": "Heap-based buffer overflow in the GIF library in the WebKit framework for Google Android SDK m3-rc37a and earlier allows remote attackers to execute arbitrary code via a crafted GIF file whose logical",
+        "severity": "Medium",
+        "score": 6.8
+      },
+      {
+        "cve_id": "CVE-2008-0986",
+        "description": "Integer overflow in the BMP::readFromStream method in the libsgl.so library in Google Android SDK m3-rc37a and earlier, and m5-rc14, allows remote attackers to execute arbitrary code via a crafted BMP",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2009-0606",
+        "description": "The link_image function in linker/linker.c in the dynamic linker in Bionic in Open Handset Alliance Android 1.0 on the T-Mobile G1 phone does not properly handle file descriptors 0, 1, and 2 for a set",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-2009-0607",
+        "description": "Multiple integer overflows in malloc_leak.c in Bionic in Open Handset Alliance Android 1.0 have unknown impact and attack vectors, related to the (1) chk_calloc and (2) leak_calloc functions.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-2009-0608",
+        "description": "Integer overflow in the showLog function in fake_log_device.c in liblog in Open Handset Alliance Android 1.0 allows attackers to trigger a buffer overflow and possibly have unspecified other impact by",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-2009-1442",
+        "description": "Multiple integer overflows in Skia, as used in Google Chrome 1.x before 1.0.154.64 and 2.x, and possibly Android, might allow remote attackers to execute arbitrary code in the renderer process via a c",
+        "severity": "Medium",
+        "score": 6.8
+      },
+      {
+        "cve_id": "CVE-2009-1754",
+        "description": "The PackageManagerService class in services/java/com/android/server/PackageManagerService.java in Android 1.5 through 1.5 CRB42 does not properly check developer certificates during processing of shar",
+        "severity": "Medium",
+        "score": 4.3
+      },
+      {
+        "cve_id": "CVE-2009-2348",
+        "description": "Android 1.5 CRBxx allows local users to bypass the (1) Manifest.permission.CAMERA (aka android.permission.CAMERA) and (2) Manifest.permission.AUDIO_RECORD (aka android.permission.RECORD_AUDIO) configu",
+        "severity": "Medium",
+        "score": 6.9
+      },
+      {
+        "cve_id": "CVE-2009-2656",
+        "description": "Unspecified vulnerability in the com.android.phone process in Android 1.0, 1.1, and 1.5 allows remote attackers to cause a denial of service (network disconnection) via a crafted SMS message, as demon",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2009-2999",
+        "description": "The com.android.phone process in Android 1.5 CRBxx allows remote attackers to cause a denial of service (application restart and network disconnection) via an SMS message containing a malformed WAP Pu",
+        "severity": "Medium",
+        "score": 4.3
+      }
+    ]
+  },
+  "(linux": {
+    "timestamp": "2026-01-09T14:17:44.050542",
+    "cves": [
+      {
+        "cve_id": "CVE-2003-0396",
+        "description": "Buffer overflow in les for ATM on Linux (linux-atm) before 2.4.1, if used setuid, allows local users to gain privileges via a long -f command line argument.",
+        "severity": "Medium",
+        "score": 4.6
+      },
+      {
+        "cve_id": "CVE-2005-3524",
+        "description": "Buffer overflow in the SSL-ready version of linux-ftpd (linux-ftpd-ssl) 0.17 allows remote attackers to execute arbitrary code by creating a long directory name, then executing the XPWD command.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-2006-6008",
+        "description": "ftpd in Linux Netkit (linux-ftpd) 0.17, and possibly other versions, does not check the return status of certain seteuid, setgid, and setuid calls, which might allow remote authenticated users to gain",
+        "severity": "Medium",
+        "score": 6.5
+      },
+      {
+        "cve_id": "CVE-2007-4205",
+        "description": "XHA (Linux-HA) on the BlueCat Networks Adonis DNS/DHCP Appliance 5.0.2.8 allows remote attackers to cause a denial of service (heartbeat control process crash) via a UDP packet to port 694.  NOTE: thi",
+        "severity": "Medium",
+        "score": 7.1
+      },
+      {
+        "cve_id": "CVE-2008-2953",
+        "description": "Linux DC++ (linuxdcpp) before 0.707 allows remote attackers to cause a denial of service (crash) via \"partial file list requests\" that trigger a NULL pointer dereference.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2008-2954",
+        "description": "client/NmdcHub.cpp in Linux DC++ (linuxdcpp) before 0.707 allows remote attackers to cause a denial of service (crash) via an empty private message, which triggers an out-of-bounds read.",
+        "severity": "Medium",
+        "score": 7.8
+      },
+      {
+        "cve_id": "CVE-2009-2715",
+        "description": "Sun VirtualBox 2.2 through 3.0.2 r49928 allows guest OS users to cause a denial of service (Linux host OS reboot) via a sysenter instruction.",
+        "severity": "Medium",
+        "score": 4.9
+      },
+      {
+        "cve_id": "CVE-2009-3177",
+        "description": "Unspecified vulnerability in Kaspersky Online Scanner 7.0 has unknown impact and attack vectors, as demonstrated by a certain module in VulnDisco Pack Professional 8.8, (1) \"Kaspersky Online Antivirus",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-2018-3626",
+        "description": "Edger8r tool in the Intel SGX SDK before version 2.1.2 (Linux) and 1.9.6 (Windows) may generate code that is susceptible to a side channel potentially allowing a local user to access unauthorized info",
+        "severity": "Low",
+        "score": 1.9
+      },
+      {
+        "cve_id": "CVE-2018-10938",
+        "description": "A flaw was found in the Linux kernel present since v4.0-rc1 and through v4.13-rc4. A crafted network packet sent remotely by an attacker may force the kernel to enter an infinite loop in the cipso_v4_",
+        "severity": "Medium",
+        "score": 7.1
+      }
+    ]
+  },
+  "pop3": {
+    "timestamp": "2026-01-09T14:25:40.080279",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-0242",
+        "description": "Remote attackers can access mail files via POP3 in some Linux systems that are using shadow passwords.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-0272",
+        "description": "Denial of service in Slmail v2.5 through the POP3 port.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0494",
+        "description": "Denial of service in WinGate proxy through a buffer overflow in POP3.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-1202",
+        "description": "StarTech (1) POP3 proxy server and (2) telnet server allows remote attackers to cause a denial of service via a long USER command.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-0019",
+        "description": "IMail POP3 daemon uses weak encryption, which allows local users to read files.",
+        "severity": "Low",
+        "score": 2.1
+      },
+      {
+        "cve_id": "CVE-1999-1033",
+        "description": "Microsoft Outlook Express before 4.72.3612.1700 allows a malicious user to send a message that contains a .., which can inadvertently cause Outlook to re-enter POP3 command mode and cause the POP3 ses",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-1366",
+        "description": "Pegasus e-mail client 3.0 and earlier uses weak encryption to store POP3 passwords in the pmail.ini file, which allows local users to easily decrypt the passwords and read e-mail.",
+        "severity": "Low",
+        "score": 3.6
+      },
+      {
+        "cve_id": "CVE-1999-0673",
+        "description": "Buffer overflow in ALMail32 POP3 client via From: or To: headers.",
+        "severity": "Medium",
+        "score": 5.1
+      },
+      {
+        "cve_id": "CVE-1999-1500",
+        "description": "Internet Anywhere POP3 Mail Server 2.3.1 allows remote attackers to cause a denial of service (crash) via (1) LIST, (2) TOP, or (3) UIDL commands using letters as arguments.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-0016",
+        "description": "Buffer overflow in Internet Anywhere POP3 Mail Server allows remote attackers to cause a denial of service or execute commands via a long username.",
+        "severity": "Medium",
+        "score": 5.0
+      }
+    ]
+  },
+  "smux": {
+    "timestamp": "2026-01-09T14:25:42.463484",
+    "cves": []
+  },
+  "microsoft-ds": {
+    "timestamp": "2026-01-09T14:25:44.920572",
+    "cves": [
+      {
+        "cve_id": "CVE-2002-0597",
+        "description": "LANMAN service on Microsoft Windows 2000 allows remote attackers to cause a denial of service (CPU/memory exhaustion) via a stream of malformed data to microsoft-ds port 445.",
+        "severity": "Medium",
+        "score": 5.0
+      }
+    ]
+  },
+  "submission": {
+    "timestamp": "2026-01-09T14:25:46.971153",
+    "cves": [
+      {
+        "cve_id": "CVE-2001-0096",
+        "description": "FrontPage Server Extensions (FPSE) in IIS 4.0 and 5.0 allows remote attackers to cause a denial of service via a malformed form, aka the \"Malformed Web Form Submission\" vulnerability.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2002-0494",
+        "description": "Cross-site scripting vulnerability in WebSight Directory System 0.1 allows remote attackers to execute arbitrary Javascript and gain access to the WebSight administrator via a new link submission cont",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2002-0507",
+        "description": "An interaction between Microsoft Outlook Web Access (OWA) with RSA SecurID allows local users to bypass the SecurID authentication for a previous user via several submissions of an OWA Authentication ",
+        "severity": "Low",
+        "score": 2.1
+      },
+      {
+        "cve_id": "CVE-2004-2248",
+        "description": "Unknown vulnerability in RemoteEditor before 0.1.1 has unknown impact and attack vectors, related to \"oversize submissions.\"",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-2005-1227",
+        "description": "Cross-site scripting (XSS) vulnerability in PHProjekt 4.2 and earlier allows remote attackers to inject arbitrary web script or HTML via the chatroom text submission form.",
+        "severity": "Medium",
+        "score": 5.1
+      },
+      {
+        "cve_id": "CVE-2005-3166",
+        "description": "Unspecified vulnerability in \"edit submission handling\" for MediaWiki 1.4.x before 1.4.10 and 1.3.x before 1.3.16 allows remote attackers to cause a denial of service (corruption of the previous submi",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2006-1082",
+        "description": "Multiple cross-site scripting (XSS) vulnerabilities in phpArcadeScript 2.0 and earlier allow remote attackers to inject arbitrary web script or HTML via (1) the gamename parameter in tellafriend.php, ",
+        "severity": "Medium",
+        "score": 4.3
+      },
+      {
+        "cve_id": "CVE-2006-2510",
+        "description": "Cross-site scripting (XSS) vulnerability in the URL submission form in YourFreeWorld.com Short Url & Url Tracker Script allows remote attackers to inject arbitrary web script or HTML via an unspecifie",
+        "severity": "Medium",
+        "score": 6.8
+      },
+      {
+        "cve_id": "CVE-2006-2701",
+        "description": "SQL injection vulnerability in Geeklog 1.4.0sr2 and earlier allows remote attackers to execute arbitrary SQL commands via unknown vectors related to story submission.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2006-3481",
+        "description": "Multiple SQL injection vulnerabilities in Joomla! before 1.0.10 allow remote attackers to execute arbitrary SQL commands via unspecified parameters involving the (1) \"Remember Me\" function, (2) \"Relat",
+        "severity": "Medium",
+        "score": 7.5
+      }
+    ]
+  },
+  "exp2": {
+    "timestamp": "2026-01-09T14:48:28.299619",
+    "cves": []
+  },
+  "netbios-ssn": {
+    "timestamp": "2026-01-09T14:58:36.343362",
+    "cves": []
+  },
+  "ardus-mtrns": {
+    "timestamp": "2026-01-09T14:58:38.660229",
+    "cves": []
+  },
+  "lotusnotes": {
+    "timestamp": "2026-01-09T14:58:40.718519",
+    "cves": []
+  },
+  "glogger": {
+    "timestamp": "2026-01-09T14:58:42.691644",
+    "cves": []
+  },
+  "synchronet-db": {
+    "timestamp": "2026-01-09T14:58:45.558387",
+    "cves": []
+  },
+  "parsec-master": {
+    "timestamp": "2026-01-09T14:58:47.811417",
+    "cves": []
+  },
+  "sophos": {
+    "timestamp": "2026-01-09T14:58:49.859492",
+    "cves": [
+      {
+        "cve_id": "CVE-2004-2088",
+        "description": "Sophos Anti-Virus 3.78 allows remote attackers to bypass virus scanning by using a qmail generated Delivery Status Notification (DSN) where the original email is not included in the bounce message.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2004-0552",
+        "description": "Sophos Small Business Suite 1.00 on Windows does not properly handle files whose names contain reserved MS-DOS device names such as (1) LPT1, (2) COM1, (3) AUX, (4) CON, or (5) PRN, which can allow ma",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2004-2075",
+        "description": "Sophos Anti-Virus 3.78 allows remote attackers to cause a denial of service (infinite loop) via a MIME header that is not properly terminated.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2004-0937",
+        "description": "Sophos Anti-Virus before 3.87.0, and Sophos Anti-Virus for Windows 95, 98, and Me before 3.88.0, allows remote attackers to bypass antivirus protection via a compressed file with both local and global",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2005-1551",
+        "description": "Sophos Anti-Virus 3.93 does not check downloaded files for viruses when they have only been written, which creates a race condition and may allow remote attackers to bypass virus protection if the fil",
+        "severity": "Medium",
+        "score": 5.1
+      },
+      {
+        "cve_id": "CVE-2005-1530",
+        "description": "Sophos Anti-Virus 5.0.1, with \"Scan inside archive files\" enabled, allows remote attackers to cause a denial of service (CPU consumption by infinite loop) via a Bzip2 archive with a large 'Extra field",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2005-2768",
+        "description": "Heap-based buffer overflow in the Sophos Antivirus Library, as used by Sophos Antivirus, PureMessage, MailMonitor, and other products, allows remote attackers to execute arbitrary code via a Visio fil",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2005-3216",
+        "description": "Multiple interpretation error in unspecified versions of Sophos Antivirus allows remote attackers to bypass virus detection via a malicious executable in a specially crafted RAR file with malformed ce",
+        "severity": "Medium",
+        "score": 5.1
+      },
+      {
+        "cve_id": "CVE-2005-3382",
+        "description": "Multiple interpretation error in Sophos 3.91 with the 2.28.4 engine allows remote attackers to bypass virus scanning via a file such as BAT, HTML, and EML with an \"MZ\" magic byte sequence which is nor",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2005-4680",
+        "description": "Sophos Anti-Virus before 4.02, 4.5.x before 4.5.9, 4.6.x before 4.6.9, and 5.x before 5.1.4 allow remote attackers to hide arbitrary files and data via crafted ARJ archives, which are not properly sca",
+        "severity": "Medium",
+        "score": 5.0
+      }
+    ]
+  },
+  "mysql": {
+    "timestamp": "2026-01-09T14:58:52.112199",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-1188",
+        "description": "mysqld in MySQL 3.21 creates log files with world-readable permissions, which allows local users to obtain passwords for users who are added to the user database.",
+        "severity": "Medium",
+        "score": 4.6
+      },
+      {
+        "cve_id": "CVE-1999-0652",
+        "description": "Rejected reason: DO NOT USE THIS CANDIDATE NUMBER.  ConsultIDs: None.  Reason: this candidate is solely about a configuration that does not directly introduce security vulnerabilities, so it is more a",
+        "severity": "Unknown",
+        "score": 0.0
+      },
+      {
+        "cve_id": "CVE-2000-0045",
+        "description": "MySQL allows local users to modify passwords for arbitrary MySQL users via the GRANT privilege.",
+        "severity": "Medium",
+        "score": 6.4
+      },
+      {
+        "cve_id": "CVE-2000-0148",
+        "description": "MySQL 3.22 allows remote attackers to bypass password authentication and access a database via a short check string.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2000-0707",
+        "description": "PCCS MySQLDatabase Admin Tool Manager 1.2.4 and earlier installs the file dbconnect.inc within the web root, which allows remote attackers to obtain sensitive information such as the administrative pa",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2000-0957",
+        "description": "The pluggable authentication module for mysql (pam_mysql) before 0.4.7 does not properly cleanse user input when constructing SQL statements, which allows attackers to obtain plaintext passwords or ha",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2000-0981",
+        "description": "MySQL Database Engine uses a weak authentication method which leaks information that could be used by a remote attacker to recover the password.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-2001-1044",
+        "description": "Basilix Webmail 0.9.7beta, and possibly other versions, stores *.class and *.inc files under the document root and does not restrict access, which could allows remote attackers to obtain sensitive inf",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2001-1275",
+        "description": "MySQL before 3.23.31 allows users with a MySQL account to use the SHOW GRANTS command to obtain the encrypted administrator password from the mysql.user table and possibly gain privileges via password",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-2001-1274",
+        "description": "Buffer overflow in MySQL before 3.23.31 allows attackers to cause a denial of service and possibly gain privileges.",
+        "severity": "Medium",
+        "score": 7.5
+      }
+    ]
+  },
+  "telnet": {
+    "timestamp": "2026-01-09T15:20:24.609932",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-1090",
+        "description": "The default configuration of NCSA Telnet package for Macintosh and PC enables FTP, even though it does not include an \"ftp=yes\" line, which allows remote attackers to read and modify arbitrary files.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-1098",
+        "description": "Vulnerability in BSD Telnet client with encryption and Kerberos 4 authentication allows remote attackers to decrypt the session via sniffing.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0073",
+        "description": "Telnet allows a remote client to specify environment variables including LD_LIBRARY_PATH, allowing an attacker to bypass the normal system libraries and gain root access.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-1213",
+        "description": "Vulnerability in telnet service in HP-UX 10.30 allows attackers to cause a denial of service.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0192",
+        "description": "Buffer overflow in telnet daemon tgetent routing allows remote attackers to gain root access via the TERMCAP environmental variable.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-0230",
+        "description": "Buffer overflow in Cisco 7xx routers through the telnet service.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0273",
+        "description": "Denial of service through Solaris 2.5.1 telnet by sending ^D characters.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0087",
+        "description": "Denial of service in AIX telnet can freeze a system and prevent users from accessing the server.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0290",
+        "description": "The WinGate telnet proxy allows remote attackers to cause a denial of service via a large number of connections to localhost.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0919",
+        "description": "A memory leak in a Motorola CableRouter allows remote attackers to conduct a denial of service via a large number of telnet connections.",
+        "severity": "Medium",
+        "score": 10.0
+      }
+    ]
+  },
+  "smtp": {
+    "timestamp": "2026-01-09T15:20:26.860861",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-0203",
+        "description": "In Sendmail, attackers can gain root privileges via SMTP by specifying an improper \"mail from\" address and an invalid \"rcpt to\" address that would cause the mail to bounce to a program.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-0250",
+        "description": "Denial of service in Qmail through long SMTP commands.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-0284",
+        "description": "Denial of service to NT mail servers including Ipswitch, Mdaemon, and Exchange through a buffer overflow in the SMTP HELO command.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-0098",
+        "description": "Buffer overflow in SMTP HELO command in Sendmail allows a remote attacker to hide activities.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-1200",
+        "description": "Vintra SMTP MailServer allows remote attackers to cause a denial of service via a malformed \"EXPN *@\" command.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-1265",
+        "description": "SMTP server in SLmail 3.1 and earlier allows remote attackers to cause a denial of service via malformed commands whose arguments begin with a \"(\" (parenthesis) character, such as (1) SEND, (2) VRFY, ",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0512",
+        "description": "A mail server is explicitly configured to allow SMTP mail relay, which allows abuse by spammers.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-0531",
+        "description": "Rejected reason: DO NOT USE THIS CANDIDATE NUMBER.  ConsultIDs: None.  Reason: this candidate is solely about a configuration that does not directly introduce security vulnerabilities, so it is more a",
+        "severity": "Unknown",
+        "score": 0.0
+      },
+      {
+        "cve_id": "CVE-1999-0617",
+        "description": "Rejected reason: DO NOT USE THIS CANDIDATE NUMBER.  ConsultIDs: None.  Reason: this candidate is solely about a configuration that does not directly introduce security vulnerabilities, so it is more a",
+        "severity": "Unknown",
+        "score": 0.0
+      },
+      {
+        "cve_id": "CVE-1999-0404",
+        "description": "Buffer overflow in the Mail-Max SMTP server for Windows systems allows remote command execution.",
+        "severity": "Medium",
+        "score": 7.5
+      }
+    ]
+  },
+  "domain": {
+    "timestamp": "2026-01-09T15:20:29.319496",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-1115",
+        "description": "Vulnerability in the /etc/suid_exec program in HP Apollo Domain/OS sr10.2 and sr10.3 beta, related to the Korn Shell (ksh).",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-1999-1493",
+        "description": "Vulnerability in crp in Hewlett Packard Apollo Domain OS SR10 through SR10.3 allows remote attackers to gain root privileges via insecure system calls, (1) pad_$dm_cmd and (2) pad_$def_pfk().",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-0521",
+        "description": "An NIS domain name is easily guessable.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-1999-1402",
+        "description": "The access permissions for a UNIX domain socket are ignored in Solaris 2.x and SunOS 4.x, and other BSD-based operating systems before 4.4, which could allow local users to connect to the socket and p",
+        "severity": "Low",
+        "score": 2.1
+      },
+      {
+        "cve_id": "CVE-1999-0505",
+        "description": "A Windows NT domain user or administrator account has a guessable password.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-1999-0506",
+        "description": "A Windows NT domain user or administrator account has a default, null, blank, or missing password.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-1999-0583",
+        "description": "There is a one-way or two-way trust relationship between Windows NT domains.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-0603",
+        "description": "In Windows NT, an inappropriate user is a member of a group, e.g. Administrator, Backup Operators, Domain Admins, Domain Guests, Power Users, Print Operators, Replicators, System Operators, etc.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-0659",
+        "description": "Rejected reason: DO NOT USE THIS CANDIDATE NUMBER.  ConsultIDs: None.  Reason: this candidate is solely about a configuration that does not directly introduce security vulnerabilities, so it is more a",
+        "severity": "Unknown",
+        "score": 0.0
+      },
+      {
+        "cve_id": "CVE-1999-0347",
+        "description": "Internet Explorer 4.01 allows remote attackers to read local files and spoof web pages via a \"%01\" character in an \"about:\" Javascript URL, which causes Internet Explorer to use the domain specified a",
+        "severity": "Medium",
+        "score": 10.0
+      }
+    ]
+  },
+  "rpcbind": {
+    "timestamp": "2026-01-09T15:20:31.733368",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-0189",
+        "description": "Solaris rpcbind listens on a high numbered UDP port, which may not be filtered since the standard port number is 111.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-1999-0190",
+        "description": "Solaris rpcbind can be exploited to overwrite arbitrary files and gain root access.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-1999-0213",
+        "description": "libnsl in Solaris allowed an attacker to perform a denial of service of rpcbind.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-0461",
+        "description": "Versions of rpcbind including Linux, IRIX, and Wietse Venema's rpcbind allow a remote attacker to insert and delete entries by spoofing a source address.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-2001-1124",
+        "description": "rpcbind in HP-UX 11.00, 11.04 and 11.11 allows remote attackers to cause a denial of service (core dump) via a malformed RPC portmap requests, possibly related to a buffer overflow.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2002-0039",
+        "description": "rpcbind in SGI IRIX 6.5 through 6.5.15f, and possibly earlier versions, allows remote attackers to cause a denial of service (crash) via malformed RPC packets with invalid lengths.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2002-1516",
+        "description": "rpcbind in SGI IRIX, when using the -w command line switch, allows local users to overwrite arbitrary files via a symlink attack.",
+        "severity": "Medium",
+        "score": 4.6
+      },
+      {
+        "cve_id": "CVE-2003-1070",
+        "description": "Unknown vulnerability in rpcbind for Solaris 2.6 through 9 allows remote attackers to cause a denial of service (rpcbind crash).",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2007-0165",
+        "description": "Unspecified vulnerability in libnsl in Sun Solaris 8 and 9 allows remote attackers to cause a denial of service (crash) via malformed RPC requests that trigger a crash in rpcbind.",
+        "severity": "Medium",
+        "score": 7.8
+      },
+      {
+        "cve_id": "CVE-2015-7236",
+        "description": "Use-after-free vulnerability in xprt_set_caller in rpcb_svc_com.c in rpcbind 0.2.1 and earlier allows remote attackers to cause a denial of service (daemon crash) via crafted packets, involving a PMAP",
+        "severity": "Medium",
+        "score": 5.0
+      }
+    ]
+  },
+  "msrpc": {
+    "timestamp": "2026-01-09T15:20:34.438387",
+    "cves": [
+      {
+        "cve_id": "CVE-2002-1873",
+        "description": "Microsoft Exchange 2000, when used with Microsoft Remote Procedure Call (MSRPC), allows remote attackers to cause a denial of service (crash or memory consumption) via malformed MSRPC calls.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2013-4688",
+        "description": "flowd in Juniper Junos 10.4 before 10.4R11 on SRX devices, when the MSRPC Application Layer Gateway (ALG) is enabled, allows remote attackers to cause a denial of service (daemon crash) via crafted MS",
+        "severity": "Medium",
+        "score": 7.8
+      }
+    ]
+  },
+  "imap": {
+    "timestamp": "2026-01-09T15:20:36.896804",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-0042",
+        "description": "Buffer overflow in University of Washington's implementation of IMAP and POP servers.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-1224",
+        "description": "IMAP 4.1 BETA, and possibly other versions, does not properly handle the SIGABRT (abort) signal, which allows local users to crash the server (imapd) via certain sequences of commands, which causes a ",
+        "severity": "Low",
+        "score": 3.6
+      },
+      {
+        "cve_id": "CVE-1999-1445",
+        "description": "Vulnerability in imapd and ipop3d in Slackware 3.4 and 3.3 with shadowing enabled, and possibly other operating systems, allows remote attackers to cause a core dump via a short sequence of USER and P",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0005",
+        "description": "Arbitrary command execution via IMAP buffer overflow in authenticate command.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-0643",
+        "description": "Rejected reason: DO NOT USE THIS CANDIDATE NUMBER.  ConsultIDs: None.  Reason: this candidate is solely about a configuration that does not directly introduce security vulnerabilities, so it is more a",
+        "severity": "Unknown",
+        "score": 0.0
+      },
+      {
+        "cve_id": "CVE-1999-0920",
+        "description": "Buffer overflow in the pop-2d POP daemon in the IMAP package allows remote attackers to gain privileges via the FOLD command.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-2000-0034",
+        "description": "Netscape 4.7 records user passwords in the preferences.js file during an IMAP or POP session, even if the user has not enabled \"remember passwords.\"",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-0053",
+        "description": "Microsoft Commercial Internet System (MCIS) IMAP server allows remote attackers to cause a denial of service via a malformed IMAP request.",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2000-0087",
+        "description": "Netscape Mail Notification (nsnotify) utility in Netscape Communicator uses IMAP without SSL, even if the user has set a preference for Communicator to use an SSL connection, allowing a remote attacke",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-0198",
+        "description": "Buffer overflow in POP3 and IMAP servers in the MERCUR mail server suite allows remote attackers to cause a denial of service.",
+        "severity": "Medium",
+        "score": 5.0
+      }
+    ]
+  },
+  "imaps": {
+    "timestamp": "2026-01-09T15:20:39.136126",
+    "cves": [
+      {
+        "cve_id": "CVE-2014-0138",
+        "description": "The default configuration in cURL and libcurl 7.10.6 before 7.36.0 re-uses (1) SCP, (2) SFTP, (3) POP3, (4) POP3S, (5) IMAP, (6) IMAPS, (7) SMTP, (8) SMTPS, (9) LDAP, and (10) LDAPS connections, which",
+        "severity": "Medium",
+        "score": 6.4
+      },
+      {
+        "cve_id": "CVE-2013-4279",
+        "description": "imapsync 1.564 and earlier performs a release check by default, which sends sensitive information (imapsync, operating system, and Perl version) to the developer's site.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2014-2014",
+        "description": "imapsync before 1.584, when running with the --tls option, attempts a cleartext login when a certificate verification failure occurs, which allows remote attackers to obtain credentials by sniffing th",
+        "severity": "Medium",
+        "score": 4.3
+      },
+      {
+        "cve_id": "CVE-2023-26490",
+        "description": "mailcow is a dockerized email package, with multiple containers linked in one bridged network. The Sync Job feature - which can be made available to standard users by assigning them the necessary perm",
+        "severity": "HIGH",
+        "score": 7.3
+      },
+      {
+        "cve_id": "CVE-2023-34204",
+        "description": "imapsync through 2.229 uses predictable paths under /tmp and /var/tmp in its default mode of operation. Both of these are typically world-writable, and thus (for example) an attacker can modify imapsy",
+        "severity": "MEDIUM",
+        "score": 6.5
+      },
+      {
+        "cve_id": "CVE-2024-2466",
+        "description": "libcurl did not check the server certificate of TLS connections done to a host specified as an IP address, when built to use mbedTLS.  libcurl would wrongly avoid using the set hostname function when ",
+        "severity": "MEDIUM",
+        "score": 6.5
+      }
+    ]
+  },
+  "pop3s": {
+    "timestamp": "2026-01-09T15:20:41.606217",
+    "cves": [
+      {
+        "cve_id": "CVE-2004-1533",
+        "description": "Buffer overflow in pop3svr.exe for DMS POP3 1.5.3.27 and earlier allows remote attackers to cause a denial of service (service crash) via a long (1) username or (2) password.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2014-0138",
+        "description": "The default configuration in cURL and libcurl 7.10.6 before 7.36.0 re-uses (1) SCP, (2) SFTP, (3) POP3, (4) POP3S, (5) IMAP, (6) IMAPS, (7) SMTP, (8) SMTPS, (9) LDAP, and (10) LDAPS connections, which",
+        "severity": "Medium",
+        "score": 6.4
+      }
+    ]
+  },
+  "pptp": {
+    "timestamp": "2026-01-09T15:20:44.882956",
+    "cves": [
+      {
+        "cve_id": "CVE-2001-0017",
+        "description": "Memory leak in PPTP server in Windows NT 4.0 allows remote attackers to cause a denial of service via a malformed data packet, aka the \"Malformed PPTP Packet Stream\" vulnerability.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2001-0204",
+        "description": "Watchguard Firebox II allows remote attackers to cause a denial of service by establishing multiple connections and sending malformed PPTP packets.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2001-1183",
+        "description": "PPTP implementation in Cisco IOS 12.1 and 12.2 allows remote attackers to cause a denial of service (crash) via a malformed packet.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2002-0602",
+        "description": "Snapgear Lite+ firewall 1.5.4 and 1.5.3 allows remote attackers to cause a denial of service (crash) via a large number of connections to (1) the HTTP web management port, or (2) the PPTP port.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2002-1092",
+        "description": "Cisco VPN 3000 Concentrator 3.6(Rel) and earlier, and 2.x.x, when configured to use internal authentication with group accounts and without any user accounts, allows remote VPN clients to log in using",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2002-1095",
+        "description": "Cisco VPN 3000 Concentrator before 2.5.2(F), with encryption enabled, allows remote attackers to cause a denial of service (reload) via a Windows-based PPTP client with the \"No Encryption\" option set.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2002-1214",
+        "description": "Buffer overflow in Microsoft PPTP Service on Windows XP and Windows 2000 allows remote attackers to cause a denial of service (hang) and possibly execute arbitrary code via a certain PPTP packet with ",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2003-0213",
+        "description": "ctrlpacket.c in PoPToP PPTP server before 1.1.4-b3 allows remote attackers to cause a denial of service via a length field of 0 or 1, which causes a negative value to be fed into a read operation, lea",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2003-0356",
+        "description": "Multiple off-by-one vulnerabilities in Ethereal 0.9.11 and earlier allow remote attackers to cause a denial of service and possibly execute arbitrary code via the (1) AIM, (2) GIOP Gryphon, (3) OSPF, ",
+        "severity": "CRITICAL",
+        "score": 9.8
+      },
+      {
+        "cve_id": "CVE-2003-0419",
+        "description": "SMC Networks Barricade Wireless Cable/DSL Broadband Router SMC7004VWBR allows remote attackers to cause a denial of service via certain packets to PPTP port 1723 on the internal interface.",
+        "severity": "Medium",
+        "score": 5.0
+      }
+    ]
+  },
+  "ms-wbt-server": {
+    "timestamp": "2026-01-09T15:20:47.341050",
+    "cves": []
+  },
+  "http-proxy": {
+    "timestamp": "2026-01-09T15:20:49.389448",
+    "cves": [
+      {
+        "cve_id": "CVE-2012-2632",
+        "description": "SEIL routers with firmware SEIL/x86 1.00 through 2.35, SEIL/X1 2.30 through 3.75, SEIL/X2 2.30 through 3.75, and SEIL/B1 2.30 through 3.75, when the http-proxy and application-gateway features are ena",
+        "severity": "Low",
+        "score": 2.6
+      },
+      {
+        "cve_id": "CVE-2017-16014",
+        "description": "Http-proxy is a proxying library. Because of the way errors are handled in versions before 0.7.0, an attacker that forces an error can crash the server, causing a denial of service.",
+        "severity": "HIGH",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2017-16075",
+        "description": "http-proxy.js was a malicious module published with the intent to hijack environment variables. It has been unpublished by npm.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2019-10196",
+        "description": "A flaw was found in http-proxy-agent, prior to version 2.1.0. It was discovered http-proxy-agent passes an auth option to the Buffer constructor without proper sanitization. This could result in a Den",
+        "severity": "CRITICAL",
+        "score": 9.8
+      },
+      {
+        "cve_id": "CVE-2024-21536",
+        "description": "Versions of the package http-proxy-middleware before 2.0.7, from 3.0.0 and before 3.0.3 are vulnerable to Denial of Service (DoS) due to an UnhandledPromiseRejection error thrown by micromatch. An att",
+        "severity": "HIGH",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2025-32996",
+        "description": "In http-proxy-middleware before 2.0.8 and 3.x before 3.0.4, writeBody can be called twice because \"else if\" is not used.",
+        "severity": "MEDIUM",
+        "score": 4.0
+      },
+      {
+        "cve_id": "CVE-2025-32997",
+        "description": "In http-proxy-middleware before 2.0.9 and 3.x before 3.0.5, fixRequestBody proceeds even if bodyParser has failed.",
+        "severity": "MEDIUM",
+        "score": 4.0
+      }
+    ]
+  },
+  "microsoft windows rpc": {
+    "timestamp": "2026-01-09T21:55:00.340149",
+    "cves": [
+      {
+        "cve_id": "CVE-2000-0771",
+        "description": "Microsoft Windows 2000 allows local users to cause a denial of service by corrupting the local security policy via malformed RPC traffic, aka the \"Local Security Policy Corruption\" vulnerability.",
+        "severity": "Low",
+        "score": 2.1
+      },
+      {
+        "cve_id": "CVE-2001-0509",
+        "description": "Vulnerabilities in RPC servers in (1) Microsoft Exchange Server 2000 and earlier, (2) Microsoft SQL Server 2000 and earlier, (3) Windows NT 4.0, and (4) Windows 2000 allow remote attackers to cause a ",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2002-1140",
+        "description": "The Sun Microsystems RPC library Services for Unix 3.0 Interix SD, as implemented on Microsoft Windows NT4, 2000, and XP, allows remote attackers to cause a denial of service (service hang) via malfor",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2002-1141",
+        "description": "An input validation error in the Sun Microsystems RPC library Services for Unix 3.0 Interix SD, as implemented on Microsoft Windows NT4, 2000, and XP, allows remote attackers to cause a denial of serv",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2003-0003",
+        "description": "Buffer overflow in the RPC Locator service for Microsoft Windows NT 4.0, Windows NT 4.0 Terminal Server Edition, Windows 2000, and Windows XP allows local users to execute arbitrary code via an RPC ca",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2003-0352",
+        "description": "Buffer overflow in a certain DCOM interface for RPC in Microsoft Windows NT 4.0, 2000, XP, and Server 2003 allows remote attackers to execute arbitrary code via a malformed message, as exploited by th",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2003-0807",
+        "description": "Buffer overflow in the COM Internet Services and in the RPC over HTTP Proxy components for Microsoft Windows NT Server 4.0, NT 4.0 Terminal Server Edition, 2000, XP, and Server 2003 allows remote atta",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2004-0116",
+        "description": "An Activation function in the RPCSS Service involved with DCOM activation for Microsoft Windows 2000, XP, and 2003 allows remote attackers to cause a denial of service (memory consumption) via an acti",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2004-0124",
+        "description": "The DCOM RPC interface for Microsoft Windows NT 4.0, 2000, XP, and Server 2003 allows remote attackers to cause network communications via an \"alter context\" call that contains additional data, aka th",
+        "severity": "Low",
+        "score": 2.6
+      },
+      {
+        "cve_id": "CVE-2004-0569",
+        "description": "The RPC Runtime Library for Microsoft Windows NT 4.0 allows remote attackers to read active memory or cause a denial of service (system crash) via a malicious message, possibly related to improper len",
+        "severity": "Medium",
+        "score": 7.5
+      }
+    ]
+  },
+  "realserver": {
+    "timestamp": "2026-01-09T22:13:30.563450",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-1045",
+        "description": "pnserver in RealServer 5.0 and earlier allows remote attackers to cause a denial of service by sending a short, malformed request.",
+        "severity": "Medium",
+        "score": 7.8
+      },
+      {
+        "cve_id": "CVE-1999-1369",
+        "description": "Real Media RealServer (rmserver) 6.0.3.353 stores a password in plaintext in the world-readable rmserver.cfg file, which allows local users to gain privileges.",
+        "severity": "Medium",
+        "score": 4.6
+      },
+      {
+        "cve_id": "CVE-1999-0896",
+        "description": "Buffer overflow in RealNetworks RealServer administration utility allows remote attackers to execute arbitrary commands via a long username and password.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-2000-0185",
+        "description": "RealMedia RealServer reveals the real IP address of a Real Server, even if the address is supposed to be private.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2000-0272",
+        "description": "RealNetworks RealServer allows remote attackers to cause a denial of service by sending malformed input to the server at port 7070.",
+        "severity": "Medium",
+        "score": 7.8
+      },
+      {
+        "cve_id": "CVE-2000-0474",
+        "description": "Real Networks RealServer 7.x allows remote attackers to cause a denial of service via a malformed request for a page in the viewsource directory.",
+        "severity": "Medium",
+        "score": 7.8
+      },
+      {
+        "cve_id": "CVE-2000-1181",
+        "description": "Real Networks RealServer 7 and earlier allows remote attackers to obtain portions of RealServer's memory contents, possibly including sensitive information, by accessing the /admin/includes/ URL.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2003-0725",
+        "description": "Buffer overflow in the RTSP protocol parser for the View Source plug-in (vsrcplin.so or vsrcplin3260.dll) for RealNetworks Helix Universal Server 9 and RealSystem Server 8, 7 and RealServer G2 allows ",
+        "severity": "Medium",
+        "score": 7.5
+      },
+      {
+        "cve_id": "CVE-2005-0598",
+        "description": "The RealServer RealSubscriber on Cisco devices running Application and Content Networking System (ACNS) 5.1 allow remote attackers to cause a denial of service (CPU consumption) via malformed packets.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-2022-38970",
+        "description": "ieGeek IG20 hipcam RealServer V1.0 is vulnerable to Incorrect Access Control. The algorithm used to generate device IDs (UIDs) for devices that utilize Shenzhen Yunni Technology iLnkP2P suffers from a",
+        "severity": "MEDIUM",
+        "score": 6.5
+      }
+    ]
+  },
+  "server": {
+    "timestamp": "2026-01-09T22:33:00.566363",
+    "cves": [
+      {
+        "cve_id": "CVE-1999-0084",
+        "description": "Certain NFS servers allow users to use mknod to gain privileges by creating a writable kmem device and setting the UID to 0.",
+        "severity": "HIGH",
+        "score": 8.4
+      },
+      {
+        "cve_id": "CVE-1999-1552",
+        "description": "dpsexec (DPS Server) when running under XDM in IBM AIX 3.2.5 and earlier does not properly check privileges, which allows local users to overwrite arbitrary files and gain privileges.",
+        "severity": "Medium",
+        "score": 7.2
+      },
+      {
+        "cve_id": "CVE-1999-0080",
+        "description": "Certain configurations of wu-ftp FTP server 2.4 use a _PATH_EXECPATH setting to a directory with dangerous commands, such as /bin, which allows remote authenticated users to gain root access via the \"",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-1319",
+        "description": "Vulnerability in object server program in SGI IRIX 5.2 through 6.1 allows remote attackers to gain root privileges in certain configurations.",
+        "severity": "Medium",
+        "score": 10.0
+      },
+      {
+        "cve_id": "CVE-1999-0103",
+        "description": "Echo and chargen, or other combinations of UDP services, can be used in tandem to flood the server, a.k.a. UDP bomb or UDP packet storm.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0143",
+        "description": "Kerberos 4 key servers allow a user to masquerade as another by breaking and generating session keys.",
+        "severity": "Medium",
+        "score": 4.6
+      },
+      {
+        "cve_id": "CVE-1999-0070",
+        "description": "test-cgi program allows an attacker to list files on the server.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0175",
+        "description": "The convert.bas program in the Novell web server allows a remote attackers to read any file on the system that is internally accessible by the web server.",
+        "severity": "Medium",
+        "score": 5.0
+      },
+      {
+        "cve_id": "CVE-1999-0133",
+        "description": "fm_fls license server for Adobe Framemaker allows local users to overwrite arbitrary files and gain root access.",
+        "severity": "Low",
+        "score": 2.1
+      },
+      {
+        "cve_id": "CVE-1999-1240",
+        "description": "Buffer overflow in cddbd CD database server allows remote attackers to execute arbitrary commands via a long log message.",
+        "severity": "Medium",
+        "score": 7.5
+      }
+    ]
+  }
+}

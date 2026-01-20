@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Home - PiSafe{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="hero-section">
+            <h1 class="display-4 mb-3">
+                <span class="hero-icon">🛡️</span> PiSafe Security Gateway
+            </h1>
+            <p class="lead text-muted">Automated IoT vulnerability scanning with real-time network analysis</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card bg-gradient-primary">
+            <div class="stat-icon">📡</div>
+            <div class="stat-content">
+                <h3>{{ device_count }}</h3>
+                <p>Devices Scanned</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-gradient-danger">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-content">
+                <h3>{{ high_risk_count }}</h3>
+                <p>High Risk Devices</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card {% if network_info.error %}bg-gradient-danger{% else %}bg-gradient-success{% endif %}">
+            <div class="stat-icon">🌐</div>
+            <div class="stat-content">
+                <h3>{{ network_info.ip }}</h3>
+                <p>Your IP Address</p>
+                {% if network_info.error %}
+                <small class="text-warning">⚠️ Auto-detection failed</small>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card {% if network_info.error %}bg-gradient-danger{% else %}bg-gradient-info{% endif %}">
+            <div class="stat-icon">🔍</div>
+            <div class="stat-content">
+                <h3>{{ network_info.subnet }}</h3>
+                <p>Detected Network</p>
+                {% if not network_info.error and network_info.interface_type %}
+                <small class="text-success">📡 {{ network_info.interface_type }} ({{ network_info.interface }})</small>
+                {% elif network_info.error %}
+                <small class="text-warning">⚠️ Please verify manually</small>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="scan-card">
+            <div class="card-header-modern">
+                <h4 class="mb-0">
+                    <span class="header-icon">🔍</span>
+                    Explicit Scanning
+                </h4>
+            </div>
+            <div class="card-body">
+                <form action="/scan" method="POST">
+                    <div class="mb-4">
+                        <label for="subnet" class="form-label-modern">Network Subnet</label>
+                        <div class="input-group input-group-modern">
+                            <span class="input-group-text">🌐</span>
+                            <input type="text" class="form-control" id="subnet" name="subnet" 
+                                   value="{{ network_info.subnet }}" placeholder="e.g., 192.168.1.0/24" required>
+                        </div>
+                        <div class="form-text">
+                            <span class="badge bg-success">Auto-detected</span> 
+                            Network automatically detected from your connection. You can modify if needed.
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="intensity" class="form-label-modern">Scan Intensity</label>
+                        <select class="form-select form-select-modern" id="intensity" name="intensity">
+                            <option value="Stealth">🐌 Stealth - Low noise, minimal detection</option>
+                            <option value="Balanced" selected>⚖️ Balanced - Recommended for most scans</option>
+                            <option value="Aggressive">🚀 Aggressive - Fast & detailed scanning</option>
+                            <option value="Insane">⚡ Insane - Maximum depth, full coverage</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="auth_mode" class="form-label-modern">Authentication Mode</label>
+                        <select class="form-select form-select-modern" id="auth_mode" name="auth_mode">
+                            <option value="Safe Scan" selected>🛡️ Safe Scan - Non-intrusive enumeration</option>
+                            <option value="Deep Scan">🔐 Deep Scan - Authenticated SSH/HTTP checks</option>
+                        </select>
+                        <div class="form-text">Deep Scan uses SSH credentials to gather firmware and configuration details</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary-modern btn-lg">
+                        <span class="btn-icon">🔍</span> Scan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if device_count > 0 %}
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="quick-actions">
+            <h5 class="mb-3"><span class="cyber-text">></span> Quick Actions</h5>
+            <div class="row">
+                <div class="col-md-4">
+                    <a href="/topology" class="action-card">
+                        <div class="action-icon">🗺️</div>
+                        <div class="action-content">
+                            <h6>Network Topology</h6>
+                            <p>View real-time network map</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/reports" class="action-card">
+                        <div class="action-icon">📊</div>
+                        <div class="action-content">
+                            <h6>View Reports</h6>
+                            <p>Browse scan results</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/export/csv" class="action-card">
+                        <div class="action-icon">📥</div>
+                        <div class="action-content">
+                            <h6>Export Data</h6>
+                            <p>Download CSV reports</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
