@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# Database
+pisafe.db
+
+# IDE
+.vscode/
+.idea/
+
+# ML models (large binary files)
+ml_models/*.joblib
+ml_models/*.pkl
+
+# Datasets (large files)
+datasets/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# LaTeX build artifacts
+synopsis/*.aux
+synopsis/*.log
+synopsis/*.out
+synopsis/*.toc
+synopsis/*.synctex.gz
+synopsis/.Rhistory
+
+# CVE cache
+cve_cache.json
+
+# Generated reports
+reports/*.html
+reports/*.csv

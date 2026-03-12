@@ -33,7 +33,7 @@
     <div class="col-md-12">
         <div class="card topology-card">
             <div class="card-body p-0">
-                <div id="network-topology" style="height: 600px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                <div id="network-topology" style="height: 600px; background: #1a1b26;"></div>
             </div>
         </div>
     </div>
@@ -69,18 +69,18 @@
                 shape: node.shape,
                 color: {
                     background: node.color,
-                    border: '#333',
+                    border: '#292e42',
                     highlight: {
                         background: node.color,
-                        border: '#000'
+                        border: '#7aa2f7'
                     }
                 },
                 size: node.size,
                 font: {
-                    color: '#ffffff',
-                    size: 14,
-                    face: 'Arial',
-                    background: 'rgba(0,0,0,0.5)',
+                    color: '#c0caf5',
+                    size: 13,
+                    face: 'JetBrains Mono, Consolas, monospace',
+                    background: 'rgba(26,27,38,0.85)',
                     strokeWidth: 0
                 },
                 title: `${node.type === 'gateway' ? 'Gateway' : 'Device'}<br>IP: ${node.ip}${node.os ? '<br>OS: ' + node.os : ''}${node.risk_level ? '<br>Risk: ' + node.risk_level : ''}`

@@ -73,7 +73,7 @@
                 </div>
                 <div class="row mt-3">
                     <div class="col-md-12">
-                        <div class="risk-summary p-3 rounded" style="background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);">
+                        <div class="risk-summary p-3 rounded">
                             <div class="d-flex align-items-center gap-3">
                                 <div>
                                     <strong>Risk Assessment:</strong>
@@ -121,14 +121,14 @@
                 {% if deep_info.ssh_results.system_info %}
                 <div class="mb-3">
                     <strong>System Information:</strong>
-                    <pre class="mt-2 p-3" style="background: rgba(0, 255, 65, 0.05); border: 1px solid var(--cyber-green); border-radius: 5px; color: var(--cyber-green);"><code>{{ deep_info.ssh_results.system_info }}</code></pre>
+                    <pre class="mt-2 p-3" style="background: var(--t-bg); border: 1px solid var(--t-border); border-radius: 4px; color: var(--t-green);"><code>{{ deep_info.ssh_results.system_info }}</code></pre>
                 </div>
                 {% endif %}
                 
                 {% if deep_info.ssh_results.firmware_info %}
                 <div class="mb-3">
                     <strong>Firmware/Version:</strong>
-                    <pre class="mt-2 p-3" style="background: rgba(0, 255, 65, 0.05); border: 1px solid var(--cyber-green); border-radius: 5px; color: var(--cyber-green);"><code>{{ deep_info.ssh_results.firmware_info }}</code></pre>
+                    <pre class="mt-2 p-3" style="background: var(--t-bg); border: 1px solid var(--t-border); border-radius: 4px; color: var(--t-green);"><code>{{ deep_info.ssh_results.firmware_info }}</code></pre>
                 </div>
                 {% endif %}
                 {% else %}

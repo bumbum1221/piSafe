@@ -1,0 +1,206 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{times}
+\usepackage{setspace}
+\usepackage{ragged2e}
+\usepackage{caption}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+    \includegraphics[width=0.35\textwidth]{logo.png}\\[0.5cm]
+    {\large \textbf{Department of Computer Science and Information Technology}}\\[1cm]
+
+    \textbf{Group No:} 18\\[0.3cm]
+    \textbf{Title of the Project:} PiSafe: IoT Network Security Gateway with ML-Based Intrusion Detection\\[0.3cm]
+    \textbf{Students Name and Roll No:}\\
+    Shivam Sharma (2300290110171)\\
+    Tushar Singh (2300290110195)\\
+    Vaibhav Goel (2300290110199)\\
+    Yash Tripathi (2300290110216)\\[0.3cm]
+    \textbf{Guide Name:} Dr. Latika Sharma\\[1cm]
+
+    {\LARGE \textbf{Literature Review}}\\[0.5cm]
+\end{center}
+
+\onehalfspacing
+
+\noindent The following table presents a comprehensive review of existing research papers relevant to the development of PiSafe --- an IoT Network Security Gateway integrating active vulnerability scanning, passive traffic monitoring, and machine learning--based intrusion detection. These papers span the domains of network intrusion detection, IoT security, machine learning algorithms for anomaly detection, ARP spoofing, and network traffic classification.
+
+\vspace{0.5cm}
+
+\begin{small}
+\setlength{\LTleft}{-1cm}
+\setlength{\LTright}{-1cm}
+\begin{longtable}{|c|L{1.2cm}|L{3.3cm}|L{6.8cm}|L{3.5cm}|}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+\hline
+\textbf{S.No} & \textbf{Year} & \textbf{Title of the Research Paper} & \textbf{Findings (Problem Statement / Algorithms / Dataset / Methodology / Research Gap)} & \textbf{Conclusion} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{S.No} & \textbf{Year} & \textbf{Title of the Research Paper} & \textbf{Findings (Problem Statement / Algorithms / Dataset / Methodology / Research Gap)} & \textbf{Conclusion} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+1 &
+2015 &
+UNSW-NB15: A Comprehensive Data Set for Network Intrusion Detection Systems \newline \textit{--- Moustafa, N. \& Slay, J.} &
+\textbf{Problem:} Existing benchmark datasets (KDD99, NSL-KDD) are outdated and do not reflect modern attack patterns. \newline
+\textbf{Dataset:} Created the UNSW-NB15 dataset containing 175,341 records with 49 features across 9 attack categories (Fuzzers, Analysis, Backdoors, DoS, Exploits, Generic, Reconnaissance, Shellcode, Worms) plus normal traffic. Generated using the IXIA PerfectStorm tool in a controlled lab. \newline
+\textbf{Methodology:} Combined Argus, Bro-IDS, and custom tools for feature extraction from raw PCAP files. \newline
+\textbf{Research Gap:} The dataset, while comprehensive, was generated in a lab environment and may not fully capture the diversity of real-world IoT traffic patterns. &
+Provided a modern, publicly available benchmark that has become a standard for evaluating NIDS. PiSafe uses UNSW-NB15 as the primary supervised training dataset for its Random Forest classifier. \\
+\hline
+
+2 &
+2016 &
+The Evaluation of Network Anomaly Detection Systems: Statistical Analysis of the UNSW-NB15 Data Set \newline \textit{--- Moustafa, N. \& Slay, J.} &
+\textbf{Problem:} Need for rigorous statistical evaluation and comparison of UNSW-NB15 with older datasets. \newline
+\textbf{Algorithms:} Evaluated Naive Bayes, Decision Trees, Artificial Neural Networks, Logistic Regression, and Expectation-Maximization clustering. \newline
+\textbf{Methodology:} Statistical analysis of feature distributions, chi-squared tests, and Association Rule Mining (ARM) to identify discriminative features. \newline
+\textbf{Research Gap:} Ensemble methods and hybrid (supervised + unsupervised) approaches were not explored. Single classifiers showed limited accuracy on minority attack classes. &
+Demonstrated that UNSW-NB15 is more complex and realistic than KDD99. Single ML models achieved moderate accuracy, motivating the hybrid ensemble approach (Random Forest + Isolation Forest + rules) adopted in PiSafe. \\
+\hline
+
+3 &
+2001 &
+Random Forests \newline \textit{--- Breiman, L.} &
+\textbf{Problem:} Individual decision trees overfit and exhibit high variance. \newline
+\textbf{Algorithm:} Introduced Random Forests --- an ensemble of decision trees trained on bootstrap samples with random feature subset selection at each split. Uses majority voting for classification. \newline
+\textbf{Methodology:} Proved generalization error bounds using strength and correlation of individual trees. Demonstrated feature importance via OOB (Out-of-Bag) error estimation. \newline
+\textbf{Research Gap:} Computational cost scales with forest size; not originally designed for real-time streaming classification of network traffic. &
+Random Forests provide robust, accurate classification with built-in resistance to overfitting. PiSafe employs a 200-tree Random Forest (max\_depth=30, balanced class weights) as the primary supervised classifier in its ML pipeline. \\
+\hline
+
+4 &
+2008 &
+Isolation Forest \newline \textit{--- Liu, F. T., Ting, K. M. \& Zhou, Z.-H.} &
+\textbf{Problem:} Traditional anomaly detection methods (distance/density-based) are computationally expensive and perform poorly in high-dimensional data. \newline
+\textbf{Algorithm:} Isolation Forest isolates anomalies by randomly selecting features and split values, building isolation trees. Anomalies require fewer splits (shorter path lengths) to be isolated. \newline
+\textbf{Methodology:} Compared against LOF, Random Forest, and one-class SVM on synthetic and real datasets. Achieved linear time complexity $O(n)$ with low memory footprint. \newline
+\textbf{Research Gap:} Requires careful contamination parameter tuning. Not effective for detecting clustered or collective anomalies in network traffic without feature engineering. &
+Isolation Forest is ideal for unsupervised anomaly detection with minimal overhead. PiSafe uses it for baseline profiling --- learning normal traffic patterns per device and flagging deviations without requiring labeled attack data. \\
+\hline
+
+5 &
+2017 &
+DDoS in the IoT: Mirai and Other Botnets \newline \textit{--- Kolias, C., Kambourakis, G., Stavrou, A. \& Voss, J.} &
+\textbf{Problem:} IoT devices with default credentials and weak security are weaponized into massive DDoS botnets (Mirai infected 600K+ devices). \newline
+\textbf{Methodology:} Analyzed Mirai botnet architecture --- scanning for open Telnet/SSH, brute-forcing 62 default credential pairs, and launching volumetric DDoS attacks exceeding 1 Tbps. \newline
+\textbf{Dataset:} Real-world attack traces from Mirai, Bashlite, and Hajime campaigns (2016--2017). \newline
+\textbf{Research Gap:} Focused on post-compromise DDoS detection; lacked proactive vulnerability scanning and credential testing before compromise. &
+IoT botnets exploit default credentials and lack of monitoring. PiSafe addresses this gap with proactive SSH brute-force testing (7 common credential pairs) and automated device blocking upon detecting DDoS patterns (>1000 pps threshold). \\
+\hline
+
+6 &
+2020 &
+A Survey of Machine Learning Techniques for IoT Security \newline \textit{--- Al-Garadi, M. A., Mohamed, A., Al-Ali, A. K., Du, X., Ali, I. \& Guizani, M.} &
+\textbf{Problem:} Heterogeneous IoT ecosystems require adaptive, lightweight security solutions that go beyond traditional signature-based detection. \newline
+\textbf{Methodology:} Comprehensive survey of 150+ papers covering supervised (SVM, RF, DNN), unsupervised (k-means, autoencoders), and reinforcement learning approaches for IoT threat detection. \newline
+\textbf{Research Gap:} Most solutions are evaluated offline on static datasets; very few implement real-time, on-device detection. Integration of multiple ML paradigms (supervised + unsupervised) at the edge is largely unexplored. &
+Hybrid approaches combining supervised and unsupervised learning show the most promise for IoT environments. PiSafe implements this recommendation with its ensemble of Random Forest (supervised), Isolation Forest (unsupervised), and rule-based detection running in real-time. \\
+\hline
+
+7 &
+2019 &
+Classifying IoT Devices in Smart Environments Using Network Traffic Characteristics \newline \textit{--- Sivanathan, A., Gharakheili, H. H., Loi, F., Radford, A., Wiez\-man, C., Arun, V. \& Sivaraman, V.} &
+\textbf{Problem:} Identifying and profiling IoT devices on a network is essential for security policy enforcement but challenging due to device diversity. \newline
+\textbf{Algorithm:} Random Forest classifier trained on 12 traffic features (flow volume, signaling patterns, DNS, NTP behaviour). \newline
+\textbf{Dataset:} 28 IoT devices monitored over 6 months in a smart home environment, producing 21GB of traffic data. \newline
+\textbf{Research Gap:} Device identification alone is insufficient without vulnerability assessment and active threat detection for identified devices. &
+Network traffic features effectively fingerprint IoT devices. PiSafe builds on this by extracting 74 flow-level features and using them not just for classification but for active intrusion detection and anomaly scoring. \\
+\hline
+
+8 &
+2019 &
+A Supervised Intrusion Detection System for Smart Home IoT Devices \newline \textit{--- Anthi, E., Williams, L., S{\l}owinska, M., Sherr, G. \& Sherr, L.} &
+\textbf{Problem:} Smart home IoT devices are vulnerable to network-based attacks yet lack built-in security mechanisms. \newline
+\textbf{Algorithm:} Multi-stage supervised classification using Naive Bayes, Random Forest, J48, and SVM. Two-phase approach: (1) detect attack vs. normal, (2) classify attack type. \newline
+\textbf{Dataset:} Custom testbed with 7 IoT devices subjected to reconnaissance, DoS, MITM, and data exfiltration attacks. \newline
+\textbf{Research Gap:} Limited to supervised detection; no unsupervised baseline learning for detecting zero-day or novel attacks. No automated response mechanism. &
+Random Forest achieved the best accuracy (>90\%) for IoT intrusion detection. PiSafe extends this with unsupervised anomaly detection for zero-day threats and automated iptables-based blocking for immediate response. \\
+\hline
+
+9 &
+2018 &
+N-BaIoT: Network-Based Detection of IoT Botnet Attacks Using Deep Autoencoders \newline \textit{--- Meidan, Y., Bohadana, M., Mathov, Y., Mirsky, Y., Shabtai, A., Breit\-en\-bacher, D. \& Elovici, Y.} &
+\textbf{Problem:} IoT botnets (Mirai, Bashlite) evade signature-based detection; need device-level behavioral profiling. \newline
+\textbf{Algorithm:} Deep autoencoders trained independently per device on normal traffic features. Anomaly score = reconstruction error. \newline
+\textbf{Dataset:} 9 commercial IoT devices infected with Mirai and Bashlite in a controlled lab; 115 features extracted per traffic snapshot. \newline
+\textbf{Research Gap:} Per-device autoencoders are computationally expensive for edge deployment. No integration with active scanning or vulnerability assessment to provide context. &
+Per-device behavioral baselines effectively detect botnet infections. PiSafe adopts a similar per-device baseline approach using Isolation Forest (lighter than autoencoders) combined with active vulnerability scanning for comprehensive security. \\
+\hline
+
+10 &
+2003 &
+S-ARP: A Secure Address Resolution Protocol \newline \textit{--- Bruschi, D., Ornaghi, A. \& Rosti, E.} &
+\textbf{Problem:} ARP protocol has no authentication, enabling trivial MITM attacks via ARP cache poisoning on local networks. \newline
+\textbf{Methodology:} Proposed S-ARP, extending ARP with digital signatures using a central Authoritative Key Distributor (AKD). Implemented as a Linux kernel module. \newline
+\textbf{Research Gap:} Requires infrastructure changes (PKI/AKD) incompatible with existing IoT devices. Does not address leveraging ARP spoofing constructively for security monitoring on managed networks. &
+ARP spoofing remains a fundamental LAN vulnerability. PiSafe intentionally leverages ARP spoofing as a security tool --- positioning itself as a MITM gateway to capture and analyze all network traffic for intrusion detection, similar to how enterprise IDS/IPS operate. \\
+\hline
+
+11 &
+2021 &
+Network Intrusion Detection System: A Systematic Study of Machine Learning and Deep Learning Approaches \newline \textit{--- Ahmad, Z., Shahid Khan, A., Wai Shiang, C., Abdullah, J. \& Ahmad, F.} &
+\textbf{Problem:} No comprehensive comparison exists between traditional ML and deep learning approaches for NIDS across modern datasets. \newline
+\textbf{Methodology:} Systematic review of 100+ papers analyzing ML (SVM, RF, DT, KNN, NB) and DL (CNN, LSTM, GAN, Autoencoder) approaches. Evaluated on KDD99, NSL-KDD, UNSW-NB15, and CICIDS datasets. \newline
+\textbf{Algorithms:} Random Forest and Gradient Boosted Trees consistently outperform other ML methods; hybrid ML+DL ensembles show best results. \newline
+\textbf{Research Gap:} Most systems are designed for offline analysis; real-time, edge-deployable NIDS with hybrid approaches remain scarce. &
+Random Forest remains among the top-performing algorithms for NIDS with lower computational overhead than deep learning. This validates PiSafe's choice of Random Forest as the primary classifier, supplemented by lightweight Isolation Forest for anomaly detection. \\
+\hline
+
+12 &
+2022 &
+A Lightweight Intrusion Detection System for IoT Networks Using Random Forest and Feature Selection \newline \textit{--- Sarhan, M., Layeghy, S., Moustafa, N. \& Portmann, M.} &
+\textbf{Problem:} IoT edge devices have limited resources; full-featured ML models are too heavy for real-time deployment. \newline
+\textbf{Algorithm:} Random Forest with Information Gain--based feature selection to reduce 49 UNSW-NB15 features to the top 15 most discriminative. \newline
+\textbf{Dataset:} UNSW-NB15 with 10-fold cross-validation. Achieved 95.2\% accuracy and 96.1\% F1-score with only 15 features. \newline
+\textbf{Research Gap:} Focused solely on supervised detection; did not combine with unsupervised methods for zero-day detection. No integration with network scanning or automated response. &
+Feature selection significantly reduces computational cost without meaningfully degrading accuracy. PiSafe extracts 74 features for comprehensive representation and maps them to the UNSW-NB15 42-feature format, balancing detection fidelity with computational feasibility on a Raspberry Pi. \\
+\hline
+
+\end{longtable}
+\end{small}
+
+\vspace{0.5cm}
+
+\section*{Summary of Research Gaps Addressed by PiSafe}
+
+Based on the literature review, the following key research gaps are identified and addressed by PiSafe:
+
+\begin{enumerate}
+    \item \textbf{Lack of Integrated Security Platforms:} Most existing solutions address either scanning, monitoring, or ML detection in isolation. PiSafe integrates all three into a single gateway appliance.
+
+    \item \textbf{Offline-Only ML Evaluation:} The majority of NIDS research evaluates models on static datasets without real-time deployment. PiSafe implements real-time flow classification with a conservative ensemble voting mechanism.
+
+    \item \textbf{No Hybrid Detection at the Edge:} Combining supervised and unsupervised ML at the network edge for IoT is largely unexplored. PiSafe deploys Random Forest + Isolation Forest + rule-based detection on a Raspberry Pi.
+
+    \item \textbf{Missing Automated Response:} Few academic systems include automated blocking. PiSafe provides iptables-based auto-blocking with whitelist support and rate limiting.
+
+    \item \textbf{No Proactive Vulnerability Assessment:} Passive monitoring solutions do not assess device vulnerability before compromise. PiSafe combines active Nmap scanning and CVE lookup with passive traffic analysis.
+
+    \item \textbf{Anti-Evasion Scheduling:} No reviewed system addresses the problem of predictable monitoring windows. PiSafe implements randomized capture scheduling to prevent timing side-channel attacks.
+\end{enumerate}
+
+\end{document}

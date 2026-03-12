@@ -1,0 +1,702 @@
+{% extends "base.html" %}
+
+{% block title %}Passive Monitor - PiSafe{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="topology-header">
+            <h1 class="display-5 mb-3">
+                <span class="hero-icon">📡</span> Passive Network Monitor
+            </h1>
+            <p class="lead text-muted">Real-time traffic analysis with ML-powered threat detection</p>
+        </div>
+    </div>
+</div>
+
+<!-- Status Bar -->
+<div class="row mb-3">
+    <div class="col-md-12">
+        <div class="alert {% if is_running %}alert-success{% else %}alert-danger{% endif %} d-flex align-items-center justify-content-between" id="status-bar">
+            <div>
+                <strong id="monitor-status-text">
+                    {% if is_running %}
+                        🟢 MONITOR ACTIVE — Capturing & Analyzing Traffic
+                    {% else %}
+                        🔴 MONITOR OFFLINE — Configure & Start Below
+                    {% endif %}
+                </strong>
+                <span class="ms-3" id="pps-display"></span>
+            </div>
+            <div>
+                {% if is_running %}
+                <form action="/passive/stop" method="POST" class="d-inline">
+                    <button type="submit" class="btn btn-sm" style="background:rgba(255,0,64,0.3);border:1px solid var(--cyber-red);color:var(--cyber-red);">⏹ Stop Monitor</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Live Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card bg-gradient-primary">
+            <div class="stat-icon">📦</div>
+            <div class="stat-content">
+                <h3 id="stat-packets">0</h3>
+                <p>Packets Captured</p>
+                <small class="text-info" id="stat-pps">0 pkt/s</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-gradient-info">
+            <div class="stat-icon">🔄</div>
+            <div class="stat-content">
+                <h3 id="stat-flows">{{ flow_stats.total_flows }}</h3>
+                <p>Total Flows</p>
+                <small class="text-info" id="stat-active-flows">0 active</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-gradient-danger">
+            <div class="stat-icon">🚨</div>
+            <div class="stat-content">
+                <h3 id="stat-attacks">{{ alert_counts.total }}</h3>
+                <p>Attacks Detected</p>
+                <small class="text-warning" id="stat-critical">{{ alert_counts.critical }} critical</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-gradient-success">
+            <div class="stat-icon">🚫</div>
+            <div class="stat-content">
+                <h3 id="stat-blocked">{{ blocked_count }}</h3>
+                <p>Devices Blocked</p>
+                <small class="text-success">Auto-blocking {% if is_running %}ON{% else %}OFF{% endif %}</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ML Model Status -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="stat-card" style="border-color: var(--cyber-purple);">
+            <div class="stat-icon">🧠</div>
+            <div class="stat-content">
+                <h3 style="font-size:0.95rem;">Supervised Model</h3>
+                <p>
+                    {% if ml_stats.supervised_ready %}
+                        <span class="badge bg-success">Trained ✓</span>
+                    {% else %}
+                        <span class="badge bg-warning">Not Trained</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-card" style="border-color: var(--cyber-cyan);">
+            <div class="stat-icon">📊</div>
+            <div class="stat-content">
+                <h3 style="font-size:0.95rem;">Baseline Model</h3>
+                <p>
+                    {% if ml_stats.baseline_ready %}
+                        <span class="badge bg-success">Trained ✓</span>
+                    {% elif ml_stats.baseline_learning %}
+                        <span class="badge bg-info">Learning ({{ ml_stats.baseline_samples }}/{{ ml_stats.baseline_min_samples }})</span>
+                    {% else %}
+                        <span class="badge bg-warning">Not Trained</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scheduler Status -->
+{% if is_running %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="stat-card" style="border-color: var(--cyber-green);">
+            <div class="stat-icon">🎲</div>
+            <div class="stat-content">
+                <h3 style="font-size:0.95rem;">Randomized Capture Scheduler</h3>
+                <p>
+                    <span class="badge bg-success">Active</span>
+                    <small class="ms-2 text-muted">
+                        Windows: <span id="sched-windows">0</span>
+                        &nbsp;│&nbsp; Duty cycle: <span id="sched-duty">—</span>
+                        &nbsp;│&nbsp; Capture: <span id="sched-capture">0</span>s
+                        &nbsp;│&nbsp; Gaps: <span id="sched-gap">0</span>s
+                    </small>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% if not is_running %}
+<!-- Configuration Panel -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="scan-card">
+            <div class="card-header-modern">
+                <h4 class="mb-0"><span class="header-icon">⚙️</span> Monitor Configuration</h4>
+            </div>
+            <div class="card-body">
+                <form action="/passive/start" method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label-modern">Network Interface</label>
+                            <select class="form-select form-select-modern" name="interface" required>
+                                {% for iface in interfaces %}
+                                <option value="{{ iface.interface }}" {% if iface.active %}selected{% endif %}>
+                                    {{ iface.interface }} ({{ iface.interface_type }}) — {{ iface.ip }} / {{ iface.subnet }}
+                                    {% if iface.active %}✅{% endif %}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label-modern">Gateway IP</label>
+                            <input type="text" class="form-control" name="gateway_ip" id="gatewayInput"
+                                   value="{{ network_info.gateway or network_info.ip }}" 
+                                   placeholder="e.g., 192.168.1.1"
+                                   style="background:rgba(15,23,41,0.8);border:1px solid var(--border-color);color:var(--cyber-green);">
+                            <div class="form-text text-danger d-none" id="gateway-warning">⚠️ Gateway IP is required for ARP Spoofing</div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label-modern">Target IPs (optional, comma-separated)</label>
+                            <input type="text" class="form-control" name="targets" id="targetsInput"
+                                   placeholder="Leave empty to auto-discover subnet hosts"
+                                   style="background:rgba(15,23,41,0.8);border:1px solid var(--border-color);color:var(--cyber-green);">
+                            <div class="form-text" id="targets-help">Specific IPs to ARP-spoof for full traffic capture. Leave empty to auto-discover.</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label-modern">Confidence Threshold</label>
+                            <select class="form-select form-select-modern" name="confidence_threshold">
+                                <option value="0.5">🔴 Aggressive — 50% (more blocks, more false positives)</option>
+                                <option value="0.7" selected>🟡 Balanced — 70% (recommended)</option>
+                                <option value="0.9">🟢 Cautious — 90% (fewer blocks, might miss attacks)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="use_arp_spoof" id="arpSwitch">
+                                <label class="form-check-label" for="arpSwitch" style="color:var(--cyber-cyan);">
+                                    🔀 Enable ARP Spoofing (full traffic visibility)
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="auto_block" id="blockSwitch" checked>
+                                <label class="form-check-label" for="blockSwitch" style="color:var(--cyber-cyan);">
+                                    🚫 Auto-block detected attacks
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="baseline_learning" id="baselineSwitch" checked>
+                                <label class="form-check-label" for="baselineSwitch" style="color:var(--cyber-cyan);">
+                                    📊 Learn network baseline
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary-modern btn-lg" id="startBtn">
+                        <span class="btn-icon">▶</span> Start Monitoring
+                    </button>
+                    <div class="text-danger mt-2 d-none" id="form-error"></div>
+                </form>
+                <script>
+                // ARP Spoofing validation
+                const arpSwitch = document.getElementById('arpSwitch');
+                const gatewayInput = document.getElementById('gatewayInput');
+                const gatewayWarning = document.getElementById('gateway-warning');
+                const targetsHelp = document.getElementById('targets-help');
+
+                function updateARPValidation() {
+                    const isARP = arpSwitch.checked;
+                    if (isARP) {
+                        gatewayInput.setAttribute('required', 'required');
+                        gatewayInput.style.borderColor = gatewayInput.value.trim() ? 'var(--border-color)' : 'var(--cyber-red)';
+                        gatewayWarning.classList.toggle('d-none', !!gatewayInput.value.trim());
+                        targetsHelp.textContent = 'Specific IPs to ARP-spoof. Leave empty to auto-discover all subnet hosts.';
+                    } else {
+                        gatewayInput.removeAttribute('required');
+                        gatewayInput.style.borderColor = 'var(--border-color)';
+                        gatewayWarning.classList.add('d-none');
+                        targetsHelp.textContent = 'Specific IPs to ARP-spoof for full traffic capture. Leave empty to auto-discover.';
+                    }
+                }
+
+                arpSwitch.addEventListener('change', updateARPValidation);
+                gatewayInput.addEventListener('input', updateARPValidation);
+
+                document.querySelector('form[action="/passive/start"]').addEventListener('submit', function(e) {
+                    const formError = document.getElementById('form-error');
+                    if (arpSwitch.checked) {
+                        const gw = gatewayInput.value.trim();
+                        if (!gw || gw === 'Unknown') {
+                            e.preventDefault();
+                            formError.textContent = '⚠️ ARP Spoofing requires a valid Gateway IP address.';
+                            formError.classList.remove('d-none');
+                            gatewayInput.focus();
+                            return false;
+                        }
+                    }
+                    formError.classList.add('d-none');
+                });
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Model Training Panel -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header-modern">
+                <h5 class="mb-0"><span class="header-icon">🧠</span> ML Model Training</h5>
+            </div>
+            <div class="card-body">
+                <p style="color:var(--cyber-cyan);">Upload a labeled CSV dataset (e.g., Bot-IoT, UNSW-NB15) to train the supervised attack classifier.</p>
+                <form action="/passive/train" method="POST" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label-modern">Dataset CSV</label>
+                            <input type="file" class="form-control" name="dataset" accept=".csv" required
+                                   style="background:rgba(15,23,41,0.8);border:1px solid var(--border-color);color:var(--cyber-green);">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label-modern">Label Column Name</label>
+                            <input type="text" class="form-control" name="label_column" value="label"
+                                   style="background:rgba(15,23,41,0.8);border:1px solid var(--border-color);color:var(--cyber-green);">
+                        </div>
+                        <div class="col-md-2 mb-3 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary-modern w-100">Train Model</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Live Alert Feed -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header-modern d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><span class="header-icon">🚨</span> Live Alert Feed</h5>
+                <span class="badge bg-danger" id="unread-count">{{ alert_counts.unread }}</span>
+            </div>
+            <div class="card-body p-0">
+                <div id="alert-feed" style="max-height:400px;overflow-y:auto;">
+                    <div id="alert-list">
+                        <div class="text-center p-4" style="color:var(--text-secondary);" id="no-alerts-msg">
+                            {% if alert_counts.total == 0 %}
+                            No alerts yet. Start monitoring to detect threats.
+                            {% else %}
+                            Loading alerts...
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Flows Table + Blocked Devices -->
+<div class="row mb-4">
+    <!-- Recent Flows -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header-modern d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><span class="header-icon">🔄</span> Recent Flows</h5>
+                <div>
+                    <button class="btn btn-sm btn-info" onclick="toggleAttackFilter()" id="filter-btn">Show All</button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive" style="max-height:400px;">
+                    <table class="table table-hover mb-0" id="flows-table">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Source</th>
+                                <th>Destination</th>
+                                <th>Proto</th>
+                                <th>Pkts</th>
+                                <th>Bytes</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="flows-body">
+                            <tr><td colspan="7" class="text-center" style="color:var(--text-secondary);">Waiting for flows...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Blocked Devices -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header-modern">
+                <h5 class="mb-0"><span class="header-icon">🚫</span> Blocked Devices</h5>
+            </div>
+            <div class="card-body p-0">
+                <div id="blocked-list" style="max-height:400px;overflow-y:auto;">
+                    <div class="text-center p-4" style="color:var(--text-secondary);" id="no-blocked-msg">
+                        No devices blocked
+                    </div>
+                </div>
+                <!-- Manual block -->
+                <div class="p-3 border-top" style="border-color:var(--border-color)!important;">
+                    <div class="input-group input-group-sm">
+                        <input type="text" class="form-control" id="manual-block-ip" placeholder="IP to block"
+                               style="background:rgba(15,23,41,0.8);border:1px solid var(--border-color);color:var(--cyber-green);">
+                        <button class="btn btn-sm" onclick="manualBlock()" 
+                                style="background:rgba(255,0,64,0.3);border:1px solid var(--cyber-red);color:var(--cyber-red);">Block</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Packet Rate Chart -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header-modern">
+                <h5 class="mb-0"><span class="header-icon">📈</span> Traffic Rate (Live)</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="traffic-chart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script>
+// ── WebSocket Connection ──
+const socket = io('/monitor', {transports: ['websocket', 'polling']});
+let showAttacksOnly = false;
+
+socket.on('connect', () => {
+    console.log('WebSocket connected');
+    document.getElementById('status-bar')?.classList.remove('alert-danger');
+    socket.emit('request_status');
+    socket.emit('request_alerts');
+    socket.emit('request_flows');
+});
+
+socket.on('disconnect', () => {
+    console.log('WebSocket disconnected');
+});
+
+// ── Chart Setup ──
+const ctx = document.getElementById('traffic-chart')?.getContext('2d');
+const MAX_POINTS = 60;
+const chartLabels = Array(MAX_POINTS).fill('');
+const ppsData = Array(MAX_POINTS).fill(0);
+const attackData = Array(MAX_POINTS).fill(0);
+
+const trafficChart = ctx ? new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: chartLabels,
+        datasets: [
+            {
+                label: 'Packets/sec',
+                data: ppsData,
+                borderColor: '#9ece6a',
+                backgroundColor: 'rgba(158,206,106,0.1)',
+                fill: true,
+                tension: 0.4,
+                pointRadius: 0,
+            },
+            {
+                label: 'Attack flows',
+                data: attackData,
+                borderColor: '#f7768e',
+                backgroundColor: 'rgba(247,118,142,0.1)',
+                fill: true,
+                tension: 0.4,
+                pointRadius: 0,
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        animation: false,
+        scales: {
+            x: {display: false},
+            y: {
+                beginAtZero: true,
+                ticks: {color: '#565f89'},
+                grid: {color: 'rgba(158,206,106,0.08)'}
+            }
+        },
+        plugins: {
+            legend: {labels: {color: '#7dcfff'}}
+        }
+    }
+}) : null;
+
+// ── Status Updates ──
+socket.on('status_update', (data) => {
+    if (!data) return;
+    const pkts = data.packets || {};
+    const flows = data.flows || {};
+    const ml = data.ml || {};
+    const blocking = data.blocking || {};
+
+    document.getElementById('stat-packets').textContent = (pkts.total_packets || 0).toLocaleString();
+    document.getElementById('stat-pps').textContent = (pkts.packets_per_second || 0) + ' pkt/s';
+    document.getElementById('pps-display').textContent = '⚡ ' + (pkts.packets_per_second || 0) + ' pkt/s';
+    document.getElementById('stat-active-flows').textContent = (flows.active_flow_count || 0) + ' active';
+    document.getElementById('stat-attacks').textContent = (ml.attacks_detected || 0);
+    document.getElementById('stat-blocked').textContent = (blocking.active_blocks || 0);
+
+    // Scheduler stats
+    const sched = data.scheduler || {};
+    const schedWin = document.getElementById('sched-windows');
+    if (schedWin) {
+        schedWin.textContent = sched.windows_completed || 0;
+        document.getElementById('sched-duty').textContent =
+            sched.duty_cycle ? (sched.duty_cycle * 100).toFixed(1) + '%' : '—';
+        document.getElementById('sched-capture').textContent =
+            (sched.total_capture_time || 0).toFixed(0);
+        document.getElementById('sched-gap').textContent =
+            (sched.total_gap_time || 0).toFixed(1);
+    }
+
+    // Update chart
+    if (trafficChart) {
+        ppsData.push(pkts.packets_per_second || 0);
+        ppsData.shift();
+        attackData.push(ml.attacks_detected || 0);
+        attackData.shift();
+        const now = new Date();
+        chartLabels.push(now.toLocaleTimeString());
+        chartLabels.shift();
+        trafficChart.update();
+    }
+});
+
+// ── Alert Handling ──
+socket.on('new_alert', (alert) => {
+    addAlertToFeed(alert);
+    showToast(alert);
+});
+
+socket.on('alerts_list', (alerts) => {
+    const container = document.getElementById('alert-list');
+    if (!alerts || alerts.length === 0) return;
+    container.innerHTML = '';
+    alerts.forEach(a => addAlertToFeed(a, false));
+});
+
+function addAlertToFeed(alert, prepend=true) {
+    const container = document.getElementById('alert-list');
+    const noMsg = document.getElementById('no-alerts-msg');
+    if (noMsg) noMsg.remove();
+
+    const severityIcons = {critical:'🚨', high:'⚡', medium:'⚠️', low:'ℹ️'};
+    const severityColors = {critical:'var(--cyber-red)', high:'#fd7e14', medium:'var(--cyber-yellow)', low:'var(--cyber-cyan)'};
+    const icon = severityIcons[alert.severity] || '⚠️';
+    const color = severityColors[alert.severity] || 'var(--cyber-cyan)';
+    const time = alert.created_at || new Date(alert.timestamp * 1000).toLocaleTimeString();
+
+    const div = document.createElement('div');
+    div.className = 'alert-item p-3';
+    div.style.cssText = `border-bottom:1px solid var(--border-color);border-left:3px solid ${color};`;
+    div.innerHTML = `
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <span style="color:${color};font-weight:bold;">${icon} ${(alert.severity||'').toUpperCase()}</span>
+                <span style="color:var(--cyber-green);margin-left:8px;">${alert.attack_name || alert.alert_type}</span>
+                <span style="color:var(--text-secondary);margin-left:8px;font-size:0.85rem;">${time}</span>
+            </div>
+            <div>
+                <span class="badge" style="background:rgba(0,255,65,0.2);color:var(--cyber-green);">${((alert.confidence||0)*100).toFixed(0)}%</span>
+            </div>
+        </div>
+        <div style="color:var(--text-secondary);font-size:0.85rem;margin-top:4px;">
+            Device: <code>${alert.device_ip}</code>
+            ${alert.id ? `<button class="btn btn-sm ms-2" onclick="dismissAlert(${alert.id})" style="font-size:0.7rem;padding:1px 6px;border:1px solid var(--text-secondary);color:var(--text-secondary);">Dismiss</button>` : ''}
+        </div>
+    `;
+    if (prepend) container.prepend(div); else container.appendChild(div);
+}
+
+function showToast(alert) {
+    const severityIcons = {critical:'🚨', high:'⚡', medium:'⚠️', low:'ℹ️'};
+    const icon = severityIcons[alert.severity] || '⚠️';
+    // Simple browser notification
+    if (Notification.permission === 'granted') {
+        new Notification(`${icon} PiSafe Alert`, {
+            body: `${alert.attack_name} detected from ${alert.device_ip}`,
+        });
+    }
+}
+
+// Request notification permission
+if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission();
+}
+
+function dismissAlert(alertId) {
+    fetch('/passive/dismiss_alert', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `alert_id=${alertId}`
+    }).then(() => location.reload());
+}
+
+// ── Flow Updates ──
+socket.on('flows_update', (data) => {
+    if (!data || !data.flows) return;
+    data.flows.forEach(f => addFlowRow(f));
+});
+
+socket.on('flows_list', (flows) => {
+    if (!flows || flows.length === 0) return;
+    const tbody = document.getElementById('flows-body');
+    tbody.innerHTML = '';
+    flows.forEach(f => addFlowRow(f));
+});
+
+function addFlowRow(flow) {
+    const tbody = document.getElementById('flows-body');
+    // Remove "waiting" placeholder
+    if (tbody.children.length === 1 && tbody.children[0].querySelector('td[colspan]')) {
+        tbody.innerHTML = '';
+    }
+
+    if (showAttacksOnly && !flow.is_attack) return;
+
+    const protoMap = {6:'TCP', 17:'UDP', 1:'ICMP'};
+    const proto = protoMap[flow.protocol] || flow.protocol;
+    const statusBadge = flow.is_attack 
+        ? `<span class="badge bg-danger">${flow.attack_type}</span>`
+        : '<span class="badge bg-success">Normal</span>';
+
+    const row = document.createElement('tr');
+    row.innerHTML = `
+        <td><small>${flow.src_ip}:${flow.src_port}</small></td>
+        <td><small>${flow.dst_ip}:${flow.dst_port}</small></td>
+        <td><span class="badge bg-info">${proto}</span></td>
+        <td>${flow.total_packets || 0}</td>
+        <td>${formatBytes(flow.total_bytes || 0)}</td>
+        <td>${(flow.duration || 0).toFixed(1)}s</td>
+        <td>${statusBadge}</td>
+    `;
+    if (flow.is_attack) row.style.background = 'rgba(255,0,64,0.05)';
+    tbody.prepend(row);
+
+    // Keep table manageable
+    while (tbody.children.length > 100) tbody.removeChild(tbody.lastChild);
+}
+
+function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1048576) return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/1048576).toFixed(1) + ' MB';
+}
+
+function toggleAttackFilter() {
+    showAttacksOnly = !showAttacksOnly;
+    document.getElementById('filter-btn').textContent = showAttacksOnly ? 'Attacks Only' : 'Show All';
+    socket.emit('request_flows');
+}
+
+// ── Block Events ──
+socket.on('device_blocked', (data) => {
+    updateBlockedList();
+    addAlertToFeed({
+        severity: 'critical',
+        attack_name: 'Device Blocked',
+        device_ip: data.ip,
+        confidence: data.confidence || 1.0,
+        timestamp: data.timestamp,
+    });
+});
+
+socket.on('device_unblocked', (data) => {
+    updateBlockedList();
+});
+
+function updateBlockedList() {
+    fetch('/api/passive/blocked').then(r => r.json()).then(devices => {
+        const container = document.getElementById('blocked-list');
+        if (!devices || devices.length === 0) {
+            container.innerHTML = '<div class="text-center p-4" style="color:var(--text-secondary);">No devices blocked</div>';
+            return;
+        }
+        container.innerHTML = '';
+        devices.forEach(d => {
+            const div = document.createElement('div');
+            div.className = 'p-3';
+            div.style.borderBottom = '1px solid var(--border-color)';
+            div.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <code>${d.ip_address}</code>
+                        <br><small style="color:var(--text-secondary);">${d.block_reason || ''}</small>
+                    </div>
+                    <button class="btn btn-sm" onclick="unblockDevice('${d.ip_address}')"
+                        style="border:1px solid var(--cyber-green);color:var(--cyber-green);font-size:0.75rem;">Unblock</button>
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    });
+}
+
+function manualBlock() {
+    const ip = document.getElementById('manual-block-ip').value.trim();
+    if (!ip) return;
+    fetch('/passive/block', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `ip=${ip}`
+    }).then(r => r.json()).then(d => {
+        document.getElementById('manual-block-ip').value = '';
+        updateBlockedList();
+    });
+}
+
+function unblockDevice(ip) {
+    fetch('/passive/unblock', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `ip=${ip}`
+    }).then(r => r.json()).then(() => updateBlockedList());
+}
+
+// Initial load
+updateBlockedList();
+</script>
+{% endblock %}
